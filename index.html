@@ -47,6 +47,9 @@ h2{font-size:18px;margin-bottom:8px}h3{font-size:15px}
 .topbar-actions{display:flex;align-items:center;gap:8px;flex:none}
 .user-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:var(--card2);border:1px solid var(--line)}
 .settings-button,.settings-close{width:40px;height:40px;border-radius:50%;border:0;background:var(--card2);font-size:17px}
+.help-button{height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--card2);color:var(--ink);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;animation:mfBreathe 3.2s ease-in-out infinite}
+.help-button .help-q{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--c) 25%,transparent);color:var(--c);font-size:13px;font-weight:800}
+.nx-bhead-bt .help-button{width:auto;padding:0 14px;background:#1f1f1f;color:var(--c)}
 .logout-button{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:13px}
 /* abas inferiores */
 .tabs{background:var(--bg);border-top:1px solid var(--line);padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:2px}
@@ -176,57 +179,7 @@ label{font-size:12px;color:var(--mut);font-weight:600}
 .chart-title{display:flex;align-items:center;gap:8px}
 .chart-title::before{content:"";width:10px;height:10px;border-radius:50%;background:conic-gradient(var(--c),var(--v),var(--blue),var(--c));box-shadow:0 0 10px var(--c)}
 
-/* ===== login animado ===== */
-
-#auth-screen[style*="block"],#auth-screen[style*="flex"]{position:fixed!important;inset:0;z-index:60;overflow:auto}
-.au-bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-.au-bg .blob{position:absolute;width:62vmax;height:62vmax;border-radius:50%;opacity:.5}
-.blob.b1{background:radial-gradient(circle,var(--c),transparent 65%);left:-22vmax;top:-20vmax;animation:drift1 16s ease-in-out infinite alternate}
-.blob.b2{background:radial-gradient(circle,var(--v),transparent 65%);right:-26vmax;top:8vmax;opacity:.32;animation:drift2 19s ease-in-out infinite alternate}
-.blob.b3{background:radial-gradient(circle,#34a8f0,transparent 65%);left:-10vmax;bottom:-30vmax;opacity:.38;animation:drift3 22s ease-in-out infinite alternate}
-.blob.b4{background:radial-gradient(circle,#8b5cf6,transparent 65%);right:-20vmax;bottom:-28vmax;opacity:.3;animation:drift1 25s ease-in-out infinite alternate-reverse}
-@keyframes drift1{to{transform:translate(14vmax,10vmax) scale(1.15)}}
-@keyframes drift2{to{transform:translate(-16vmax,12vmax) scale(.85)}}
-@keyframes drift3{to{transform:translate(12vmax,-12vmax) scale(1.2)}}
-.au-grid{position:absolute;inset:-50% -20% 0;transform:perspective(700px) rotateX(62deg);transform-origin:50% 100%;background:linear-gradient(color-mix(in srgb,var(--c) 28%,transparent) 1px,transparent 1px) 0 0/54px 54px,linear-gradient(90deg,color-mix(in srgb,var(--c) 28%,transparent) 1px,transparent 1px) 0 0/54px 54px;-webkit-mask:linear-gradient(transparent 20%,#000 90%);mask:linear-gradient(transparent 20%,#000 90%);animation:gridMove 3.2s linear infinite;opacity:.55}
-@keyframes gridMove{from{transform:perspective(700px) rotateX(62deg) translateY(0)}to{transform:perspective(700px) rotateX(62deg) translateY(54px)}}
-.au-chart{position:absolute;left:0;right:0;bottom:6vh;width:100%;height:46vh;opacity:.9}
-.au-chart path{fill:none;stroke-width:3.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.au-chart .line{stroke:url(#agL);stroke-dasharray:1;stroke-dashoffset:1;animation:drawLine 9s ease-in-out infinite}
-.au-chart .fill{stroke:none;fill:url(#agF);opacity:0;animation:fillIn 9s ease-in-out infinite}
-@keyframes drawLine{0%{stroke-dashoffset:1;opacity:1}45%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes fillIn{0%,20%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
-.au-bars{position:absolute;left:0;right:0;bottom:0;height:22vh;display:flex;align-items:flex-end;justify-content:space-around;padding:0 3vw;gap:1.2vw}
-.au-bars i{flex:1;max-width:46px;height:100%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 55%,transparent),transparent);transform-origin:bottom;transform:scaleY(.2);animation:bar 4.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.55s)}
-.au-bars i:nth-child(3n+2){background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 50%,transparent),transparent)}
-.au-bars i:nth-child(3n){background:linear-gradient(180deg,color-mix(in srgb,#f2b84b 50%,transparent),transparent)}
-@keyframes bar{0%{transform:scaleY(.18)}100%{transform:scaleY(calc(.45 + var(--h)*.5))}}
-.coin{position:absolute;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#1b1300;background:radial-gradient(circle at 30% 28%,#fff3b8,#f2b84b 55%,#b9790f);box-shadow:0 10px 30px -6px rgba(242,184,75,.6),inset 0 -4px 8px rgba(0,0,0,.25);animation:coin 7s ease-in-out infinite}
-.coin.c2{width:38px;height:38px;font-size:11px;left:12%;top:62%;background:radial-gradient(circle at 30% 28%,#d8ffec,var(--c) 55%,#12744c);color:#04170e;box-shadow:0 10px 26px -6px var(--c),inset 0 -3px 6px rgba(0,0,0,.25);animation-duration:9s;animation-delay:-3s}
-.coin.c1{left:8%;top:14%}
-.coin.c3{right:9%;top:20%;width:44px;height:44px;background:radial-gradient(circle at 30% 28%,#d7efff,var(--blue) 55%,#0d5c92);color:#041626;box-shadow:0 10px 28px -6px var(--blue),inset 0 -3px 6px rgba(0,0,0,.25);animation-duration:8s;animation-delay:-5s}
-.coin.c4{right:14%;top:68%;width:32px;height:32px;font-size:10px;background:radial-gradient(circle at 30% 28%,#ffe0f0,#ff7ab6 55%,#a3225f);color:#2a0716;box-shadow:0 10px 24px -6px #ff7ab6;animation-duration:10s;animation-delay:-2s}
-@keyframes coin{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-30px) rotate(8deg)}}
-.au-card{position:relative;z-index:2;margin:auto;animation:cardIn 1s cubic-bezier(.2,.9,.2,1) both;box-shadow:0 30px 70px -40px var(--c)}
 #auth-screen{display:none}
-.au-card::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:300%;aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0 55%,var(--c),var(--v),var(--blue),#ff7ab6,transparent 100%);animation:spinr 6s linear infinite;pointer-events:none}
-.au-card::after{content:"";position:absolute;z-index:-1;inset:2px;border-radius:28px;background:var(--card)}
-@keyframes spinr{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes cardIn{from{opacity:0;transform:translateY(32px) scale(.96)}to{opacity:1;transform:none}}
-.au-card>*{animation:rise .7s cubic-bezier(.2,.9,.2,1) both}
-.au-card>*:nth-child(2){animation-delay:.15s}.au-card>*:nth-child(3){animation-delay:.22s}.au-card>*:nth-child(4){animation-delay:.28s}.au-card>*:nth-child(5){animation-delay:.34s}.au-card>*:nth-child(6){animation-delay:.4s}.au-card>*:nth-child(7){animation-delay:.46s}.au-card>*:nth-child(8){animation-delay:.52s}.au-card>*:nth-child(n+9){animation-delay:.6s}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.au-logo{padding:8px;border-radius:20px;background:radial-gradient(circle,#e9fff6,#bff0dd);animation:rise .7s .05s both,logo 4s ease-in-out .8s infinite}
-@keyframes logo{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(4deg)}}
-.au-field{transition:border-color .25s,box-shadow .25s,transform .25s}
-.au-field:focus-within{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent);transform:translateY(-1px)}
-.au-field:focus-within .ic{color:var(--c)}
-.au-main{position:relative;overflow:hidden;background-size:200% 100%;background-image:linear-gradient(110deg,var(--v),var(--c),var(--blue),var(--c),var(--v));animation:rise .7s .46s both,flow 6s linear infinite;box-shadow:0 14px 30px -14px var(--c)}
-.au-main::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out 1.4s infinite}
-@keyframes flow{to{background-position:-200% 0}}
-@keyframes shine{0%{transform:skewX(-20deg) translateX(0)}55%,100%{transform:skewX(-20deg) translateX(450%)}}
-.au-main:active{transform:scale(.98)}
-@media(prefers-reduced-motion:reduce){.au-bg *,.au-card,.au-card>*,.au-card::before,.au-logo,.au-main,.au-main::after{animation:none!important}.au-bars i{transform:scaleY(.5)}.au-chart .line{stroke-dashoffset:0}.au-chart .fill{opacity:1}}
 .sec{margin:0 0 10px}
 .sec-btn{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:12px 14px;border-radius:20px;border:1px solid var(--line);text-align:left;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 8%,var(--card2)),var(--card2));transition:border-color .25s,box-shadow .25s,transform .12s}
 .sec-btn:active{transform:scale(.985)}
@@ -311,7 +264,7 @@ html[data-palette=light] .ui-input,html[data-palette=sage] .ui-input{color-schem
 .bk-btns{display:flex;gap:6px}.bk-btns button{flex:1;padding:9px 0;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:12px}
 .bk-btns button[data-bk=rest]{background:linear-gradient(135deg,var(--v),var(--c));color:var(--onc);border-color:transparent}
 html.lite .guia-ic{animation:none}
-html.lite .blob,html.lite .au-grid,html.lite .coin,html.lite .au-card::before,html.lite .au-main,html.lite .au-main::after,html.lite .au-logo{animation:none!important}
+html.lite .lg-main::after,html.lite .nx-btn::after{animation:none!important}
 html.lite .au-bars i{animation-duration:9s}
 /* ===== ESTILOS: Noite, Claro e Blocos (só aparência; nenhuma lógica muda) ===== */
 html[data-palette=noite]{--bg:#0b0d0c;--card:#141716;--card2:#1a1e1c;--ink:#eef2f0;--mut:#9aa5a0;--line:#232927;--c:#4ade80;--v:#4ade80;--ok:#4ade80;--bad:#fca5a5;--warn:#fbbf24;--blue:#38bdf8;--onc:#06130b;color-scheme:dark}
@@ -376,10 +329,13 @@ html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) #notif-
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .hdr-date{display:block;font-size:13px;color:var(--mut)}
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .welcome-copy h1{font-size:24px;font-weight:700}
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .settings-button{width:44px;height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .help-button{height:44px}
 html[data-palette=claro] .app-topbar{margin:calc(-14px - env(safe-area-inset-top,0px)) -16px 0;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 10px;background:var(--c);color:#fff}
 html[data-palette=claro] .hdr-date{color:#dbe6ff}
 html[data-palette=claro] .welcome-copy h1{font-size:22px}
 html[data-palette=claro] .settings-button{background:rgba(255,255,255,.16);border:0;color:#fff}
+html[data-palette=claro] .help-button{background:rgba(255,255,255,.16);border:0;color:#fff}
+html[data-palette=claro] .help-button .help-q{background:rgba(255,255,255,.28);color:#fff}
 html[data-palette=claro] #sync{margin:0 -16px;padding:0 16px 6px;background:var(--c);color:#dbe6ff}
 html[data-palette=claro] body:not([data-tab="1"]) #sync{margin-bottom:14px}
 html[data-palette=blocos] .app-topbar{display:none}
@@ -616,6 +572,111 @@ html[data-palette=blocos] .lg-main{border-radius:18px}
 @keyframes lgCintila{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.15);opacity:1}}
 @keyframes lgBalao{0%,12%{transform:scale(0);opacity:0}24%{transform:scale(1.08);opacity:1}30%,82%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.lg-moca,.lg-olhos,.lg-moeda,.lg-brilho,.lg-check,.lg-balao{animation:none}}
+
+/* ===== ANIMAÇÕES V2 — mesma cara, só movimento =====
+   Regra de ouro aqui: só transform + opacity (GPU, 60fps).
+   Nada de animar background-position, width/height, box-shadow
+   ou gradiente girando — era isso que engasgava no celular.
+   Cores, tamanhos, fontes e layout não mudam. */
+:root{--mf-ease:cubic-bezier(.22,.9,.28,1);--mf-spring:cubic-bezier(.34,1.45,.64,1)}
+@keyframes mfRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mfPop{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes mfShine{0%{transform:translateX(-160%) skewX(-20deg)}55%,100%{transform:translateX(480%) skewX(-20deg)}}
+@keyframes mfBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes mfFloatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* --- Login (.lg): entrada em cascata + brilho no botão --- */
+.lg-marca,.lg-svg,.lg-tit,.lg-sub{animation:mfRise .6s var(--mf-ease) backwards}
+.lg-svg{animation-delay:.07s}
+.lg-tit{animation-delay:.13s}
+.lg-sub{animation-delay:.19s}
+.lg-card{animation:mfRise .6s var(--mf-ease) .22s backwards}
+.lg-card>*{animation:mfRise .5s var(--mf-ease) backwards}
+.lg-card>*:nth-child(2){animation-delay:.28s}.lg-card>*:nth-child(3){animation-delay:.33s}
+.lg-card>*:nth-child(4){animation-delay:.38s}.lg-card>*:nth-child(5){animation-delay:.43s}
+.lg-card>*:nth-child(6){animation-delay:.48s}.lg-card>*:nth-child(7){animation-delay:.53s}
+.lg-card>*:nth-child(8){animation-delay:.58s}.lg-card>*:nth-child(n+9){animation-delay:.63s}
+.lg-fundo{transform-box:fill-box;transform-origin:center;animation:mfBreathe 7s ease-in-out infinite}
+.lg-logo{animation:mfFloatSoft 5s ease-in-out infinite}
+.lg-moca,.lg-moeda,.lg-brilho,.lg-check,.lg-balao{will-change:transform,opacity}
+.lg-main,.nx-btn{position:relative;overflow:hidden;isolation:isolate}
+.lg-main::after,.nx-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-20deg);animation:mfShine 4.6s ease-in-out 1.2s infinite;pointer-events:none}
+.nx-btn::after{animation-delay:2s}
+.lg-main,.lg-google,.nx-btn,.nx-btn2,.nx-btn3,.add,.del{transition:transform .16s var(--mf-ease),opacity .16s ease}
+.lg-main:active,.lg-google:active,.nx-btn:active,.nx-btn2:active,.nx-btn3:active,.add:active,.del:active{transform:scale(.97)}
+
+/* --- App: entrada suave a cada troca de aba --- */
+#view{animation:mfRise .35s var(--mf-ease) backwards}
+#view>*{animation:mfRise .45s var(--mf-ease) backwards}
+#view>*:nth-child(2){animation-delay:.04s}#view>*:nth-child(3){animation-delay:.08s}
+#view>*:nth-child(4){animation-delay:.12s}#view>*:nth-child(n+5){animation-delay:.15s}
+
+/* --- Abas inferiores: toque com resposta --- */
+.tabs button{transition:transform .18s var(--mf-ease),color .18s ease,background-color .18s ease}
+.tabs button:active{transform:scale(.9)}
+.tabs button.on .tab-icon{animation:mfPop .35s var(--mf-spring) backwards}
+.tab-icon svg{transition:transform .2s var(--mf-ease)}
+.tabs button.on .tab-icon svg{transform:translateY(-1px)}
+
+/* --- Cards, listas e calendário: dá vontade de tocar --- */
+.card,.nx-card,.chart-panel,.nx-item,.row,.sec-btn,.cards .cd,.hoje,.nx-stat,.big{transition:transform .22s var(--mf-ease),border-color .22s ease}
+@media (hover:hover){
+  .card:hover,.nx-card:hover,.chart-panel:hover,.hoje:hover{transform:translateY(-3px)}
+  .cards .cd:hover,.nx-stat:hover{transform:translateY(-3px) scale(1.02)}
+  .nx-item:hover,.row:hover,.nx-mov:hover{transform:translateY(-1px)}
+  .card:hover,.nx-card:hover,.chart-panel:hover,.cards .cd:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+}
+.sec-btn:active,.nx-item:active,.row:active{transform:scale(.985)}
+.cal-day,.nx-cday,.nx-day,.wds button,.mini button,.mk button,.nx-chips button,.nx-seg button,.pb button{transition:transform .15s var(--mf-ease),background-color .15s ease}
+.cal-day:active,.nx-cday:active,.nx-day:active,.wds button:active,.mini button:active,.mk button:active{transform:scale(.93)}
+.cal-day.sel,.nx-cday.sel,.nx-day.hj{animation:mfPop .3s var(--mf-spring) backwards}
+.chk,.nx-chk{transition:transform .2s var(--mf-spring)}
+.row.done .chk,.nx-row.done .nx-chk{animation:mfPop .35s var(--mf-spring) backwards}
+.bar i{transition:width .6s var(--mf-ease)}
+
+/* --- Modais, guia e toast com mola, não seco --- */
+.ui-box,.guia-box{animation-timing-function:var(--mf-spring)}
+.settings-dialog{animation:mfRise .35s var(--mf-ease) backwards}
+
+/* --- Modo leve / economia: mantém a entrada, tira o ambiente --- */
+html.lite .lg-main::after,html.lite .nx-btn::after,html.lite .lg-fundo,html.lite .lg-logo{animation:none!important}
+html.lite #view>*,html.lite .lg-card>*{animation-duration:.2s}
+
+
+/* ===== COFRINHO — metas com foto de capa ===== */
+.cf-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.cf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cf-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;min-width:0;transition:transform .22s var(--mf-ease, cubic-bezier(.22,.9,.28,1)),border-color .22s ease}
+@media (hover:hover){.cf-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}}
+.cf-cover{height:132px;background-size:cover;background-position:center;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:12px 14px;background-color:color-mix(in srgb,var(--c) 35%,var(--card2))}
+.cf-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.62));pointer-events:none}
+.cf-cover>*{position:relative;z-index:1}
+.cf-cat{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.35);padding:4px 9px;border-radius:999px}
+.cf-cover b{color:#fff;font-size:19px;font-weight:800;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.cf-pct{position:absolute;top:12px;right:12px;z-index:1;font-size:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:999px}
+.cf-body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.cf-vals{display:flex;justify-content:space-between;gap:10px}
+.cf-vals span{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--mut)}
+.cf-vals b{font-size:16px;color:var(--ink)}
+.cf-vals b.ok{color:var(--c)}
+.cf-falta{font-size:12px;color:var(--mut);line-height:1.5}
+.cf-falta b{color:var(--ink)}
+.cf-done{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok);font-size:13px;font-weight:700}
+.cf-mini{padding:8px 0;border:0;background:none;color:var(--mut);font-size:13px;font-weight:600;text-align:left}
+.cf-capas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cf-capa{height:58px;border-radius:14px;border:2px solid transparent;background-size:cover;background-position:center;padding:0;position:relative;overflow:hidden}
+.cf-capa span{position:absolute;left:0;right:0;bottom:0;padding:3px 4px;font-size:10px;font-weight:700;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.65));text-align:center}
+.cf-capa.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.cf-coverprev{height:110px;border-radius:16px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:10px 12px;color:#fff;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+html[data-palette=blocos] .cf-card{border-radius:24px}
+
+
+.cf-plano{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:13px;line-height:1.5}
+.cf-plano b{color:var(--ink)}
+.cf-plano .ok{color:var(--ok);font-weight:700}
+.cf-plano .warn{color:var(--warn);font-weight:700}
+.cf-plano small{color:var(--mut)}
+
 @supports not (color:color-mix(in srgb,red,blue)){
 body{background:var(--bg)}
 .tabs{background:var(--bg)}
@@ -737,6 +798,7 @@ body{background:var(--bg)}
     </div>
     <div class="topbar-actions">
       <div class="user-avatar" id="user-avatar" aria-label="Perfil do usuário">U</div>
+      <button id="help-open" class="help-button" type="button" aria-label="Abrir ajuda — entenda como funciona" title="Ajuda — entenda como funciona"><span class="help-q" aria-hidden="true">?</span> Ajuda</button>
       <button id="settings-open" class="settings-button" type="button" aria-label="Abrir configurações" title="Configurações">⚙</button>
       <button id="logout-btn" class="logout-button" type="button">Sair</button>
     </div>
@@ -766,7 +828,7 @@ body{background:var(--bg)}
     </section>
     <section class="settings-section">
       <h3>🚀 Tela inicial</h3><p class="settings-help">Escolha qual seção será aberta automaticamente quando você entrar no aplicativo.</p>
-      <div class="settings-row start-tab-row"><p>Começar em</p><select id="settings-start-tab" class="settings-select"><option value="0">Renda</option><option value="1">Mês</option><option value="2">Calendário</option><option value="3">Saldo</option><option value="4">Contas</option></select></div>
+      <div class="settings-row start-tab-row"><p>Começar em</p><select id="settings-start-tab" class="settings-select"><option value="0">Renda</option><option value="1">Mês</option><option value="2">Calendário</option><option value="3">Saldo</option><option value="4">Contas</option><option value="5">Metas</option></select></div>
       <p class="settings-help" id="settings-start-tab-status" aria-live="polite">A preferência fica salva nesta conta e neste aparelho.</p>
     </section>
     <section class="settings-section">
@@ -831,16 +893,31 @@ var unsubscribeSync = null;
 var LASTAV = [],
     MS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],
     WN = ["dom","seg","ter","qua","qui","sex","sáb"],
-    tab = 1, selDay = 0, VOPEN = false,
+    tab = 1, selDay = 0, VOPEN = false, AJUDA_ABERTA = false,
     currentYM = new Date().getFullYear() + "-" + ("0" + (new Date().getMonth() + 1)).slice(-2),
     S = createEmptyState();
+
+// Tela de Ajuda: abre por cima da aba atual (não troca a aba) e o botão
+// voltar do aparelho/navegador fecha ela, usando o mesmo BACK do app.
+function abrirAjuda() {
+  if (AJUDA_ABERTA) return;
+  AJUDA_ABERTA = true;
+  backAbrir("ajuda", function(){ AJUDA_ABERTA = false; draw(); });
+  draw();
+}
+function fecharAjuda() {
+  if (!AJUDA_ABERTA) return;
+  AJUDA_ABERTA = false;
+  backFechouPelaUI("ajuda");
+  draw();
+}
 
 function createEmptyState() {
   return {
     ym: currentYM, tipoRenda: "diaria", dia: 0, dias: [1,2,3,4,5],
     valQuinzena: 0, diaQ1: 5, diaQ2: 20, valMes: 0, diaMes: 5,
     ini: {}, paid: {}, gp: {}, rp: {}, carry: false, ex: [], bills: [],
-    start: currentYM, paidAt: {}, separado: {}, movimentos: [], ts: Date.now()
+    start: currentYM, paidAt: {}, separado: {}, movimentos: [], cofrinho: [], ts: Date.now()
   };
 }
 
@@ -877,7 +954,7 @@ function getLastSync() { try { return +localStorage.getItem(lsKey()) || 0; } cat
 function setLastSync(t) { try { localStorage.setItem(lsKey(), String(t)); } catch(e) {} }
 function mergeStates(base, other) {
   var r = JSON.parse(JSON.stringify(base));
-  ["bills", "ex", "movimentos"].forEach(function(k){
+  ["bills", "ex", "movimentos", "cofrinho"].forEach(function(k){
     var ids = {}; r[k] = Array.isArray(r[k]) ? r[k] : [];
     r[k].forEach(function(x){ if (x && x.id !== undefined) ids[x.id] = true; });
     (Array.isArray(other[k]) ? other[k] : []).forEach(function(x){ if (x && x.id !== undefined && !ids[x.id]) r[k].push(JSON.parse(JSON.stringify(x))); });
@@ -981,13 +1058,13 @@ function updateProfileHeader(user) {
 function startTabStorageKey(){ return "plano-start-tab-" + (currentUserUid || "guest"); }
 function readStartTab(){
   var n=1;try{var raw=localStorage.getItem(startTabStorageKey());if(raw!==null)n=parseInt(raw,10);}catch(e){}
-  return Number.isInteger(n)&&n>=0&&n<=4?n:1;
+  return Number.isInteger(n)&&n>=0&&n<=5?n:1;
 }
 function saveStartTab(value){
-  var n=parseInt(value,10);if(!Number.isInteger(n)||n<0||n>4)n=1;
+  var n=parseInt(value,10);if(!Number.isInteger(n)||n<0||n>5)n=1;
   try{localStorage.setItem(startTabStorageKey(),String(n));}catch(e){}
   tab=n;draw();
-  var st=document.getElementById("settings-start-tab-status");if(st)st.textContent="Tela inicial salva: "+["Renda","Mês","Calendário","Saldo","Contas"][n]+".";
+  var st=document.getElementById("settings-start-tab-status");if(st)st.textContent="Tela inicial salva: "+["Renda","Mês","Calendário","Saldo","Contas","Metas"][n]+".";
 }
 function paletteStorageKey(){ return "plano-palette-" + (currentUserUid || "guest"); }
 function fixBottomNavigation(){
@@ -1383,8 +1460,8 @@ function abrirGuia(revendo) {
   pinta();
 }
 
-var UNDO_KEYS = ["paid","paidAt","dw","movimentos","separado","au","bills","ex","rp","bdw"];
-var UNDO_ACOES = ["tog","separar","movin","movset","wkd","wkall","au","auall","delb","delx"];
+var UNDO_KEYS = ["paid","paidAt","dw","movimentos","separado","au","bills","ex","rp","bdw","cofrinho"];
+var UNDO_ACOES = ["tog","separar","movin","movset","wkd","wkall","au","auall","delb","delx","cfdep","cfresg","cfdel","cfcriar"];
 function snapUndo() {
   var o = {};
   UNDO_KEYS.forEach(function(k){ o[k] = S[k] === undefined ? undefined : JSON.parse(JSON.stringify(S[k])); });
@@ -1786,6 +1863,7 @@ document.getElementById("logout-btn").addEventListener("click", function(){
   auth.signOut();
 });
  document.getElementById("settings-open").addEventListener("click",openSettings);
+ var helpBtn = document.getElementById("help-open"); if (helpBtn) helpBtn.addEventListener("click", abrirAjuda);
 document.getElementById("settings-close").addEventListener("click",closeSettings);
 document.getElementById("settings-overlay").addEventListener("click",function(e){if(e.target===this)closeSettings();});
 document.getElementById("settings-delete").addEventListener("click",deleteCurrentAccount);
@@ -2337,6 +2415,7 @@ function RM(n) {
 }
 var ICO = {
   cfg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  ajuda: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.2.8-1.5 1.4-1.5 2.5M12 17h.01"/></svg>',
   pote: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   voce: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>'
 };
@@ -2449,9 +2528,9 @@ function mesNovo(o) {
     var GK = "font-family:'Space Grotesk',Inter,sans-serif;",
         rb = "width:44px;height:44px;border-radius:22px;border:0;background:#1f1f1f;color:#e7e5e4;font-size:18px";
     h += '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:18px">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0 4px 6px">' +
         '<h1 style="margin:0;' + GK + 'font-size:28px;font-weight:700;letter-spacing:-0.02em">' + mesCap + (c.Y !== new Date().getFullYear() ? ' ' + c.Y : '') + '</h1>' +
-        '<div style="display:flex;gap:6px">' + pm(rb) + nm(rb) + '<button data-a="cfg" aria-label="Configurações" style="' + rb + ';display:grid;place-items:center">' + ICO.cfg + '</button></div></div>' +
+        '<div style="display:flex;gap:6px;align-items:center">' + pm(rb) + nm(rb) + '<button data-a="ajuda" class="help-button" aria-label="Ajuda — entenda como funciona" style="background:#1f1f1f;color:var(--c)">' + ICO.ajuda + ' Ajuda</button><button data-a="cfg" aria-label="Configurações" style="' + rb + ';display:grid;place-items:center">' + ICO.cfg + '</button></div></div>' +
       '<div style="background:var(--c);color:#0c0a09;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
           '<span style="font-size:13px;font-weight:700;letter-spacing:0.04em">' + (hoje ? "HOJE · " + WN[o.td.getDay()].toUpperCase() + " " + hoje : mesNome.toUpperCase()) + '</span>' +
@@ -2541,7 +2620,7 @@ function nxCab(titulo) {
     if (!titulo && +p[0] !== new Date().getFullYear()) t += " " + p[0];
     return '<div class="nx-bhead"><h1>' + t + '</h1><div class="nx-bhead-bt">' +
       (titulo ? '' : '<button data-a="pm" aria-label="Mês anterior">‹</button><button data-a="nm" aria-label="Próximo mês">›</button>') +
-      '<button data-a="cfg" aria-label="Configurações">' + ICO.cfg + '</button></div></div>';
+      '<button data-a="ajuda" class="help-button" aria-label="Ajuda — entenda como funciona">' + ICO.ajuda + ' Ajuda</button><button data-a="cfg" aria-label="Configurações">' + ICO.cfg + '</button></div></div>';
   }
   if (titulo) return '';
   if (st === "claro") return '<div class="nx-chead"><h2>' + nxMesCap() + '</h2><div><button data-a="pm" aria-label="Mês anterior">‹</button><button data-a="nm" aria-label="Próximo mês">›</button></div></div>';
@@ -2655,6 +2734,158 @@ function vCalendarioN() {
   return '<div class="nx">' + h + '</div>';
 }
 
+
+// ==========================================
+// COFRINHO — metas com foto de capa
+// Cada meta é um objeto em S.cofrinho e viaja junto com o resto
+// dos dados (localStorage + Firestore), sem mexer no saldo do pote:
+// guardar aqui é só o controle da meta, não um lançamento no extrato.
+// ==========================================
+var CF_FORM = false, CF_TMP = { nome: "", meta: "", capa: "viagem", prazo: "" };
+var CF_CAPAS = [
+  { id: "viagem", nome: "Viagem", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" },
+  { id: "carro", nome: "Carro", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=60" },
+  { id: "casa", nome: "Casa", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60" },
+  { id: "celular", nome: "Celular", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=60" },
+  { id: "reserva", nome: "Reserva", img: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=60" },
+  { id: "estudo", nome: "Estudos", img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=60" },
+  { id: "festa", nome: "Festa", img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=60" },
+  { id: "moto", nome: "Moto", img: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=60" },
+  { id: "game", nome: "Games", img: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=800&q=60" },
+  { id: "tenis", nome: "Tênis", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=60" },
+  { id: "casamento", nome: "Casamento", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=60" },
+  { id: "notebook", nome: "Notebook", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=60" }
+];
+function cfCapa(id) { var c = CF_CAPAS.filter(function(x){ return x.id === id; })[0]; return c || CF_CAPAS[4]; }
+function cfLista() { return Array.isArray(S.cofrinho) ? S.cofrinho : []; }
+function cfTotalGuardado() { return cfLista().reduce(function(t, g){ return t + (Number(g.guardado) || 0); }, 0); }
+
+// ---------- PLANO DA META: quanto guardar por dia até o prazo ----------
+// Usa o mesmo calc() do app, mês a mês, sem mudar nenhum dado:
+// renda (diária/quinzena/mês) - contas - gastos já marcados = "pra mim"
+// que sobra até o prazo. O mês atual conta só do dia de hoje em diante.
+// Outras metas com prazo até essa mesma data entram na conta, pra não
+// prometer o mesmo dinheiro duas vezes. S.ym é sempre restaurado.
+function cfDiasAte(prazoISO) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(prazoISO || ""))) return null;
+  var hoje = new Date(); hoje.setHours(12, 0, 0, 0);
+  var fim = new Date(String(prazoISO) + "T12:00:00");
+  if (isNaN(fim.getTime())) return null;
+  return Math.round((fim.getTime() - hoje.getTime()) / 86400000);
+}
+function cfPlano(g) {
+  var meta = Number(g.meta) || 0, guardado = Number(g.guardado) || 0,
+      falta = Math.max(0, meta - guardado), dias = cfDiasAte(g.prazo);
+  if (!g.prazo || dias === null || meta <= 0) return null;
+  if (falta <= 0.004) return { dias: dias, falta: 0, porDia: 0, porSemana: 0, porMes: 0, sobra: 0, sobraLivre: 0, cabe: true, batida: true };
+  var hoje = new Date(), ymAtual = hoje.getFullYear() + "-" + ("0" + (hoje.getMonth() + 1)).slice(-2),
+      ymFim = String(g.prazo).slice(0, 7), ymSalvo = S.ym, sobra = 0, meses = 0, mediaMensal = 0, contados = 0;
+  try {
+    var ym = ymAtual;
+    while (ym <= ymFim && meses < 24) {
+      S.ym = ym;
+      var c = calc();
+      // "pra mim" gerado no mês = o que sobra no fim do mês menos o que já tinha no começo.
+      var gerado = (Number(c.endMim) || 0) - (Number(c.mim0) || 0);
+      if (ym === ymAtual) {
+        // No mês atual, só conta do dia de hoje em diante.
+        var dHoje = hoje.getDate(), mimHoje = (c.days && c.days[dHoje - 1]) ? (Number(c.days[dHoje - 1].mim) || 0) : (Number(c.mim0) || 0);
+        gerado = (Number(c.endMim) || 0) - mimHoje;
+      } else if (ym === ymFim) {
+        // No mês do prazo, só conta até o dia do prazo, não o mês inteiro.
+        var dPrazo = Number(String(g.prazo).slice(8, 10)), mimAte = (c.days && c.days[dPrazo - 1]) ? (Number(c.days[dPrazo - 1].mim) || 0) : (Number(c.endMim) || 0);
+        gerado = mimAte - (Number(c.mim0) || 0);
+      }
+      sobra += gerado; mediaMensal += gerado; contados++; meses++;
+      if (ym === ymFim) break;
+      var pp = ym.split("-"), nd = new Date(+pp[0], +pp[1], 1);
+      ym = nd.getFullYear() + "-" + ("0" + (nd.getMonth() + 1)).slice(-2);
+    }
+    if (meses < 24) {
+      // Prazo além de 24 meses: projeta com a média dos meses calculados.
+      var p2 = ymFim.split("-"), totalMeses = (Number(p2[0]) - hoje.getFullYear()) * 12 + (Number(p2[1]) - (hoje.getMonth() + 1)) + 1;
+      if (totalMeses > meses && contados > 0) sobra += (mediaMensal / contados) * (totalMeses - meses);
+    }
+  } catch (e) { sobra = 0; } finally { S.ym = ymSalvo; CC = {}; MC = {}; }
+  // Outras metas com prazo até essa data competem pelo mesmo "pra mim".
+  var outras = 0;
+  cfLista().forEach(function(o){
+    if (o.id === g.id || !o.prazo || o.prazo > g.prazo) return;
+    outras += Math.max(0, (Number(o.meta) || 0) - (Number(o.guardado) || 0));
+  });
+  var sobraLivre = sobra - outras, porDia = falta / Math.max(1, dias), porSemana = porDia * 7,
+      mesesRest = Math.max(1, Math.ceil(Math.max(1, dias) / 30));
+  return { dias: dias, falta: falta, porDia: porDia, porSemana: porSemana, porMes: falta / mesesRest,
+           sobra: sobra, sobraLivre: sobraLivre, outras: outras, cabe: sobraLivre >= falta - 0.004, batida: false };
+}
+
+function cofrinhoHTML(novo) {
+  var fmt = novo ? RM : R, lista = cfLista(),
+      total = cfTotalGuardado(), batidas = lista.filter(function(g){ return (Number(g.meta) || 0) > 0 && (Number(g.guardado) || 0) >= (Number(g.meta) || 0); }).length,
+      h = "";
+  if (novo) {
+    h += '<div class="nx-card">' + nxH2("Cofrinho", lista.length ? lista.length + (lista.length === 1 ? " meta" : " metas") + (batidas ? " · " + batidas + (batidas === 1 ? " batida" : " batidas") : "") : "") +
+      '<div class="nx-big"><span>R$</span><b>' + fmt(total).replace("R$ ", "").replace("−R$ ", "") + '</b></div>' +
+      '<small class="nx-mut">Total guardado nas suas metas. Guardar aqui não mexe no saldo do pote, é só o controle da meta.</small>';
+  } else {
+    h += '<div class="card"><b>🐷 Cofrinho</b><div style="font-size:27px;font-weight:800;color:var(--c);margin:6px 0">' + fmt(total) + '</div>' +
+      '<div class="note">Total guardado nas suas metas' + (lista.length ? " · " + lista.length + (lista.length === 1 ? " meta" : " metas") + (batidas ? " · " + batidas + (batidas === 1 ? " batida" : " batidas") : "") : "") + '. Guardar aqui não mexe no saldo do pote, é só o controle da meta.</div>';
+  }
+  if (CF_FORM) {
+    var capaSel = cfCapa(CF_TMP.capa);
+    h += '<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">' +
+      '<div class="cf-coverprev" style="background-image:url(\'' + capaSel.img + '\')">' + escHTML(CF_TMP.nome || "Sua meta") + '</div>' +
+      '<label class="nx-field">Nome da meta<input id="cf-nome" type="text" placeholder="Ex.: Viagem pra praia" value="' + escHTML(CF_TMP.nome) + '"></label>' +
+      '<label class="nx-field">Quanto quer juntar (R$)<input id="cf-meta" type="number" inputmode="decimal" min="0" placeholder="Ex.: 1500" value="' + escHTML(CF_TMP.meta) + '"></label>' +
+      '<label class="nx-field">Prazo pra bater a meta (opcional)<input id="cf-prazo" type="date" value="' + escHTML(CF_TMP.prazo || "") + '"></label>' +
+      '<span class="nx-rot">Foto de capa — toque pra escolher</span><div class="cf-capas">' +
+      CF_CAPAS.map(function(c){ return '<button type="button" class="cf-capa' + (c.id === CF_TMP.capa ? " on" : "") + '" data-a="cfcapa" data-v="' + c.id + '" style="background-image:url(\'' + c.img + '\')" aria-label="Capa ' + c.nome + '"' + (novo ? "" : "") + '><span>' + c.nome + '</span></button>'; }).join("") + '</div>' +
+      '<div class="nx-g2"><button class="nx-btn" data-a="cfcriar">Criar meta</button><button class="nx-btn2" data-a="cfcancelar">Cancelar</button></div></div>';
+  } else {
+    h += '<button class="' + (novo ? "nx-btn" : "add") + '" data-a="cfnova" style="margin-top:12px">+ Nova meta</button>';
+  }
+  h += '</div>';
+  if (lista.length) {
+    var cards = "";
+    lista.forEach(function(g){
+      var capa = cfCapa(g.capa), meta = Number(g.meta) || 0, guardado = Number(g.guardado) || 0,
+          pct = meta > 0 ? Math.min(100, Math.round(guardado / meta * 100)) : 0,
+          falta = Math.max(0, meta - guardado), batida = meta > 0 && guardado >= meta;
+      cards += '<div class="cf-card"><div class="cf-cover" style="background-image:url(\'' + capa.img + '\')">' +
+        '<span class="cf-pct">' + pct + '%</span><span class="cf-cat">' + capa.nome + '</span><b>' + escHTML(g.nome) + '</b></div>' +
+        '<div class="cf-body"><div class="cf-vals"><span>Guardado<b class="ok">' + fmt(guardado) + '</b></span><span>Meta<b>' + fmt(meta) + '</b></span></div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        (batida ? '<div class="cf-done">✓ Meta batida! Você juntou tudo.</div>' : '<small class="cf-falta">Faltam <b>' + fmt(falta) + '</b> pra bater a meta.</small>') +
+        (function(){ var pl = cfPlano(g); if (!pl) return g.prazo ? '' : '';
+          var dataFmt = ""; try { dataFmt = new Date(g.prazo + "T12:00:00").toLocaleDateString("pt-BR"); } catch(e) { dataFmt = g.prazo; }
+          if (pl.batida) return '';
+          if (pl.dias < 0) return '<div class="cf-plano"><span class="warn">Prazo passou em ' + dataFmt + '.</span><small>Ainda faltam ' + fmt(pl.falta) + '. Escolha um novo prazo em Editar.</small></div>';
+          if (pl.dias === 0) return '<div class="cf-plano"><span>Prazo é <b>hoje</b> (' + dataFmt + ').</span><span>Guardar <b>' + fmt(pl.falta) + '</b> hoje pra bater.</span></div>';
+          var linha = '<span>Até <b>' + dataFmt + '</b> · ' + pl.dias + (pl.dias === 1 ? " dia" : " dias") + '</span>' +
+            '<span>Guardar <b>' + fmt(pl.porDia) + ' por dia</b> · ' + fmt(pl.porSemana) + ' por semana · ' + fmt(pl.porMes) + ' por mês</span>';
+          if (pl.cabe) linha += '<span class="ok">Cabe no seu plano.</span><small>Sobra pra você até lá: ' + fmt(pl.sobra) + (pl.outras > 0.004 ? ' · ' + fmt(pl.outras) + ' já reservado pra outras metas' : '') + ' · depois dessa meta sobra ' + fmt(Math.max(0, pl.sobraLivre - pl.falta)) + '.</small>';
+          else linha += '<span class="warn">Não cabe só com o que sobra.</span><small>Sobra pra você até lá: ' + fmt(pl.sobraLivre) + ' · faltam ' + fmt(pl.falta - pl.sobraLivre) + ' além da sobra. Aumente o prazo, diminua a meta ou corte um gasto.</small>';
+          return '<div class="cf-plano">' + linha + '</div>';
+        })() +
+        '<div class="nx-g2"><button class="nx-btn" data-a="cfdep" data-i="' + g.id + '">+ Guardar</button><button class="nx-btn2" data-a="cfresg" data-i="' + g.id + '">Resgatar</button></div>' +
+        '<div style="display:flex;gap:14px"><button class="cf-mini" data-a="cfedit" data-i="' + g.id + '">Editar</button><button class="cf-mini" data-a="cfdel" data-i="' + g.id + '" style="color:var(--bad)">Excluir meta</button></div>' +
+        '</div></div>';
+    });
+    h += '<div class="cf-grid">' + cards + '</div>';
+  } else if (!CF_FORM) {
+    h += '<div class="' + (novo ? "nx-card nx-vazio" : "card") + '" style="text-align:center;color:var(--mut)">Nenhuma meta ainda. Crie a primeira e veja a barrinha encher.</div>';
+  }
+  return h;
+}
+
+// ---------- METAS ----------
+function vMetasN() {
+  return '<div class="nx">' + nxCab("Metas") + cofrinhoHTML(true) + '</div>';
+}
+function vMetas() {
+  return cofrinhoHTML(false);
+}
+
 // ---------- SALDO ----------
 function vSaldoN() {
   var c = calc(), s = c.days, vs = [0], W = 310, H = 140, h = nxCab();
@@ -2742,7 +2973,8 @@ function vAjudaN() {
     '<div><b>Renda:</b> como você recebe (diária, quinzena ou salário), os dias de trabalho, faltas, diárias extras e outras rendas.</div>' +
     '<div><b>Mês:</b> quanto você pode gastar hoje, o pote, o que é pra você e as próximas contas. Em “Mais detalhes” ficam o gasto de hoje, o “Acertar com a realidade”, os vencimentos e os gráficos.</div>' +
     '<div><b>Calendário:</b> toque num dia para ver e marcar o que aconteceu. Ao marcar uma conta, o app pergunta o dia em que você pagou.</div>' +
-    '<div><b>Saldo:</b> a previsão do mês e o saldo real do pote, com o histórico do que você registrou.</div>' +
+    '<div><b>Saldo:</b> a previsão do mês, o saldo real do pote e o histórico do que você registrou.</div>' +
+    '<div><b>Metas:</b> o Cofrinho com suas metas, a foto de capa, o prazo e quanto guardar por dia pra bater cada uma.</div>' +
     '<div><b>Contas:</b> cada despesa com valor e vencimento. Toque numa conta pra editar.</div></div>';
   var h = nxCab("Ajuda") +
     '<div class="nx-hero-t"><h2>Como funciona</h2><p>O app é um caderno que faz as contas por você. Ele usa o que você cadastra e marca: os números são uma <b>previsão</b> até você confirmar o que aconteceu.</p></div>' +
@@ -3296,6 +3528,8 @@ function parseMoney(v) {
 function escHTML(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function registrarMovimento(tipo, descricao, valor, data, ref) {
   S.movimentos = Array.isArray(S.movimentos) ? S.movimentos : [];
+  S.cofrinho = Array.isArray(S.cofrinho) ? S.cofrinho : [];
+  S.cofrinho.forEach(function(g){ if (!g.id) g.id = "cf" + Date.now() + Math.floor(Math.random()*1000); g.nome = String(g.nome || "Minha meta"); g.meta = Math.max(0, Number(g.meta) || 0); g.guardado = Math.max(0, Number(g.guardado) || 0); if (!g.capa) g.capa = "reserva"; g.prazo = /^\d{4}-\d{2}-\d{2}$/.test(String(g.prazo || "")) ? String(g.prazo) : ""; });
   // Idempotência: se uma referência de origem já existe, não cria outra cópia.
   if (ref && S.movimentos.some(function(m){ return m && m.ref === ref; })) return false;
   var id = Date.now() + Math.floor(Math.random()*1000);
@@ -3479,6 +3713,7 @@ function vAjuda() {
   h += card('3. Calendário — cada dia com a sua tarefa', 'Cada dia mostra as diárias (verde) e as contas (amarelo). Toque em um dia para ver o resumo dele e marcar o que aconteceu. Ao marcar uma conta como paga, o app pergunta o dia em que você pagou. Se você marcar vários dias antigos de uma vez, confira a data de cada um, para não acumular tudo no mesmo dia.', '2');
   h += card('4. Saldo — acompanhar a evolução', 'O gráfico mostra a previsão do pote e do dinheiro pra você ao longo do mês. É uma régua de previsão, não o saldo do seu banco. Para saber o dinheiro de verdade, confira o saldo real e o extrato.', '3');
   h += card('5. Contas — para onde o dinheiro vai', 'Cadastre cada despesa com valor e vencimento. Pode ser mensal, semanal ou diária. O app distribui as contas pelo calendário e calcula quanto precisa ficar no pote. Marcar como paga desconta a conta uma única vez.', '4');
+  h += card('6. Metas — o Cofrinho', 'Crie uma meta com valor e prazo, escolha a foto de capa e veja quanto guardar por dia, por semana e por mês pra bater a meta. O app calcula usando a sua renda menos as contas, e avisa se cabe no seu plano. Guardar numa meta não mexe no saldo do pote, é só o controle da meta.', '5');
   h += card('Rotina simples do dia a dia', '1) Receba a diária e marque o dia. 2) Separe pro pote o valor que o app indica. 3) Pagou uma conta? Marque e confirme a data. 4) Se gastou do que é seu, registre em “Gastei hoje”. 5) De vez em quando, compare com o banco; se estiver diferente, use “Acertar com a realidade”.');
   h += card('Quando os números não batem', '• Veja se há uma diária extra ou uma falta marcada sem querer (aba Renda).<br>• Veja se alguma conta paga está no dia errado (aba Calendário).<br>• Veja se falta marcar alguma diária recebida.<br>• O “pra você” mostra muito dinheiro que você não tem? Veja se “Somar o que sobrou do mês anterior” está ligado (aba Mês). Essa sobra é calculada pelas marcações e não sabe dos gastos que você não registrou.<br>• Se ainda estiver diferente, use “Acertar com a realidade”. O app trata o valor informado como o saldo do <b>fim de hoje</b>: se ainda vai pagar uma conta hoje, informe o que vai sobrar depois dela.');
   h += card('💾 Seus dados e os backups', 'Seus dados ficam na sua conta, na nuvem. Entre sempre com o mesmo e-mail ou método de login. A cada alteração o app guarda um backup (no máximo um a cada 10 minutos): ficam todos os das últimas 48 horas e um por dia até 45 dias. Em ⚙ Configurações → Backups automáticos você pode <b>restaurar</b>, <b>baixar</b> ou <b>copiar</b> qualquer um. Ao restaurar, o app guarda antes uma cópia dos dados atuais.');
@@ -3494,7 +3729,7 @@ function draw() {
     {name:"Calendário", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M8 2.8v3.5M16 2.8v3.5M3.5 9h17M8 13h2M14 13h2M8 16.5h2M14 16.5h2"/></svg>'},
     {name:"Saldo", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 19.5h17M5.5 17V10h4v7M10.5 17V5h4v12M15.5 17v-4h4v4"/></svg>'},
     {name:"Contas", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M3.5 9.5h17M7 14h4"/></svg>'},
-    {name:"Ajuda", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.2.8-1.5 1.4-1.5 2.5M12 17h.01"/></svg>'}
+    {name:"Metas", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'}
   ];
   document.body.setAttribute("data-tab", String(tab));
   try { var hd = new Date(), hdEl = document.getElementById("hdr-date"); if (hdEl) hdEl.textContent = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"][hd.getDay()] + ", " + hd.getDate() + " de " + MS[hd.getMonth()]; } catch(eD) {}
@@ -3504,8 +3739,12 @@ function draw() {
     return '<button data-a="tab" data-i="'+i+'" class="'+(i==tab?"on":"")+'" aria-label="'+item.name+'"><span class="tab-icon">'+item.icon+'</span><span class="tab-label">'+nome+'</span></button>';
   }).join("");
   fixBottomNavigation();
-  document.getElementById("view").innerHTML = (estiloNovo() ? [vRendaN, vMes, vCalendarioN, vSaldoN, vContasN, vAjudaN] : [vRenda, vMes, vCalendario, vSaldo, vContas, vAjuda])[tab]();
-  if (tab === 1) {
+  if (AJUDA_ABERTA) {
+    document.getElementById("view").innerHTML = '<button class="add" data-a="ajudafechar" style="margin-bottom:12px">‹ Voltar</button>' + (estiloNovo() ? vAjudaN() : vAjuda());
+  } else {
+    document.getElementById("view").innerHTML = (estiloNovo() ? [vRendaN, vMes, vCalendarioN, vSaldoN, vContasN, vMetasN] : [vRenda, vMes, vCalendario, vSaldo, vContas, vMetas])[tab]();
+  }
+  if (tab === 1 && !AJUDA_ABERTA) {
     var chartCalc = calc();
     renderDashboardCharts(chartCalc, RS(chartCalc));
   } else {
@@ -3584,7 +3823,7 @@ document.addEventListener("click", async function(e){
   var undoSnap = UNDO_ACOES.indexOf(a) >= 0 ? snapUndo() : null;
   var hojeAntes = null;
   if (a == "tog" && /^d\d+$/.test(i || "") && S.ym === currentYM) { try { var eA = estadoHoje(); hojeAntes = { pote: eA.pote, mim: eA.mim }; } catch(eH) {} }
-  if (a == "tab") { tab = +i; try{localStorage.setItem(startTabStorageKey(),String(tab));}catch(e){} }
+  if (a == "tab") { if (AJUDA_ABERTA) { AJUDA_ABERTA = false; backFechouPelaUI("ajuda"); } tab = +i; try{localStorage.setItem(startTabStorageKey(),String(tab));}catch(e){} }
   else if (a == "pm" || a == "nm") {
     var p = S.ym.split("-"), d = new Date(+p[0], +p[1] - 1 + (a == "nm" ? 1 : -1), 1);
     S.ym = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2);
@@ -3595,6 +3834,8 @@ document.addEventListener("click", async function(e){
   else if (a == "sec") { secToggle(i); return; }
   else if (a == "sectodos") { secTodos(); return; }
   else if (a == "cfg") { openSettings(); return; }
+  else if (a == "ajuda") { abrirAjuda(); return; }
+  else if (a == "ajudafechar") { fecharAjuda(); return; }
   else if (a == "cabre") { CONTA_ABERTA = CONTA_ABERTA === i ? null : i; draw(); return; }
   else if (a == "tipo") setC("tipoRenda", t.dataset.v);
   else if (a == "btipo") {
@@ -3730,6 +3971,50 @@ document.addEventListener("click", async function(e){
     } else {
       uiAlert("Este navegador não suporta notificações.", { title: "Avisos" });
     }
+  }
+  else if (a == "cfnova") { CF_FORM = true; CF_TMP = { nome: "", meta: "", capa: "viagem", prazo: "" }; draw(); return; }
+  else if (a == "cfcancelar") { CF_FORM = false; CF_TMP = { nome: "", meta: "", capa: "viagem", prazo: "" }; draw(); return; }
+  else if (a == "cfcapa") {
+    var nEl = document.getElementById("cf-nome"), mEl = document.getElementById("cf-meta");
+    if (nEl) CF_TMP.nome = nEl.value; if (mEl) CF_TMP.meta = mEl.value; var pEl = document.getElementById("cf-prazo"); if (pEl) CF_TMP.prazo = pEl.value; CF_TMP.capa = t.dataset.v || "viagem";
+  }
+  else if (a == "cfcriar") {
+    var nEl2 = document.getElementById("cf-nome"), mEl2 = document.getElementById("cf-meta"),
+        nome = nEl2 ? nEl2.value.trim() : "", metaV = mEl2 ? parseMoney(mEl2.value) : NaN;
+    if (!nome) { await uiAlert("Dê um nome pra meta, ex.: Viagem pra praia."); return; }
+    if (!isFinite(metaV) || metaV <= 0) { await uiAlert("Informe quanto quer juntar, maior que zero."); return; }
+    var pEl2 = document.getElementById("cf-prazo"), prazoV = pEl2 ? pEl2.value : "";
+    if (prazoV && !/^\d{4}-\d{2}-\d{2}$/.test(prazoV)) { await uiAlert("O prazo precisa ser uma data válida."); return; }
+    S.cofrinho = cfLista(); S.cofrinho.push({ id: "cf" + Date.now(), nome: nome, meta: metaV, guardado: 0, capa: CF_TMP.capa || "viagem", prazo: prazoV || "" });
+    CF_FORM = false; CF_TMP = { nome: "", meta: "", capa: "viagem", prazo: "" };
+  }
+  else if (a == "cfdep" || a == "cfresg") {
+    var g = cfLista().filter(function(z){ return z.id == i; })[0];
+    if (!g) return;
+    var rawCf = await uiPrompt(a === "cfdep" ? "Quanto você guardou nessa meta?" : "Quanto você vai resgatar dessa meta?", "", { title: a === "cfdep" ? "Guardar no cofrinho" : "Resgatar do cofrinho", input: "decimal", placeholder: "ex.: 50,00" });
+    if (rawCf === null) return;
+    var valCf = parseMoney(rawCf);
+    if (!isFinite(valCf) || valCf <= 0) { await uiAlert("Informe um valor maior que zero."); return; }
+    if (a === "cfresg" && valCf > (Number(g.guardado) || 0)) { await uiAlert("Você só tem " + R(Number(g.guardado) || 0) + " guardado nessa meta."); return; }
+    g.guardado = Math.max(0, (Number(g.guardado) || 0) + (a === "cfdep" ? valCf : -valCf));
+  }
+  else if (a == "cfedit") {
+    var g2 = cfLista().filter(function(z){ return z.id == i; })[0];
+    if (!g2) return;
+    var vals = await uiDialog({ title: "Editar meta", msg: "Mude o nome ou o valor da meta. O que já foi guardado continua.", campos: [{ rot: "Nome", valor: g2.nome }, { rot: "Meta (R$)", valor: String(Number(g2.meta) || 0).replace(".", ",") }], ok: "Salvar" });
+    if (!vals) return;
+    var nNome = String(vals[0] || "").trim(), nMeta = parseMoney(vals[1]);
+    if (!nNome) { await uiAlert("A meta precisa de um nome."); return; }
+    if (!isFinite(nMeta) || nMeta <= 0) { await uiAlert("Informe uma meta maior que zero."); return; }
+    g2.nome = nNome; g2.meta = nMeta;
+    var prazoNovo = await uiPrompt("Prazo pra bater a meta (deixe em branco pra tirar o prazo):", g2.prazo || "", { title: "Prazo da meta", input: "date" });
+    if (prazoNovo !== null) g2.prazo = /^\d{4}-\d{2}-\d{2}$/.test(String(prazoNovo || "")) ? String(prazoNovo) : "";
+  }
+  else if (a == "cfdel") {
+    var g3 = cfLista().filter(function(z){ return z.id == i; })[0];
+    if (!g3) return;
+    if (!(await uiConfirm("Excluir a meta \"" + (g3.nome || "meta") + "\" com " + R(Number(g3.guardado) || 0) + " guardado?", { title: "Excluir meta", ok: "Excluir", danger: true }))) return;
+    S.cofrinho = cfLista().filter(function(z){ return z.id != i; });
   }
   else if (a == "addb") { var nid = "b" + Date.now(); S.bills.push({ id: nid, n: "Nova conta", a: 0, d: 1, t: "m", i: S.ym, f: "", v: {} }); CONTA_ABERTA = nid; }
   else if (a == "addx") S.ex.push({ id: "x" + Date.now(), n: "Nova renda", a: 0, d: 1, i: S.ym, f: "", v: {} });
