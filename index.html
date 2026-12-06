@@ -3040,7 +3040,7 @@ function vMes() {
     var dh = c.days[hojeD - 1];
     if (dh && dh.sh > 0.005 && !(S.au || {})[S.ym + "d" + hojeD]) avisosHoje.push("Preciso da sua permissão pra tirar " + R(dh.sh) + " da sobra (veja abaixo)");
     if (avisosHoje.length > 0) {
-      h += avisosH = '<div class="alert-box">🔔 <b>Avisos:</b><br>' + avisosHoje.join("<br>") + '</div>';
+      h += avisosH = '<div class="alert-box">🔔 <b>Olá, lembre de marcar no mês:</b><br>' + avisosHoje.join("<br>") + '</div>';
     }
   }
 
@@ -3098,7 +3098,7 @@ function vMes() {
   }
   var banStatus = ban;
   if (ic("tipoRenda") === "diaria") {
-    ban += '<div class="big" style="margin-top:10px">Em cada diária de ' + R(ic("dia")) + ': separe <b>' + R(c.g) + '</b> pro pote das contas e fique com <b>' + R(ic("dia") - c.g) + '</b> pra você.<small style="display:block;color:var(--mut);font-size:12px;margin-top:4px">Já inclui 20% de folga pro mês que vem.' +
+    ban += '<div class="big" style="margin-top:10px">Em cada diária de ' + R(ic("dia")) + ': separe <b>' + R(c.g) + '</b> pro pote das contas e fique com <b>' + R(ic("dia") - c.g) + '</b> pra você.<small style="display:block;color:var(--mut);font-size:12px;margin-top:4px">Já inclui 20% de folga pro mês que vem. A folga fica separada, não soma no pote que aparece aqui.' +
          (c.gAdj && !c.rd ? '<br>Ajustei de ' + R(c.g0) + ' pra ' + R(c.g) + ' porque ' + c.missN + ' diária(s) que já passaram não estão marcadas como recebidas. Marque as que você recebeu.' : '') +
          '</small></div>';
   } else if (ic("tipoRenda") === "quinzena") {
@@ -3112,7 +3112,7 @@ function vMes() {
     });
   }
   var nx = (c.bl || []).filter(function(q){ return !S.paid[S.ym + q.id] && (!isCurrentMonth || q.d >= td.getDate()); })[0];
-  if (nx) ban += '<div class="note" style="margin-top:-4px">Próximo vencimento: <b>' + nx.n + '</b> · dia ' + nx.d + ' · ' + R(nx.a) + ' · o pote terá ' + R(nx.before) + '</div>';
+  if (nx) ban += '<div class="note" style="margin-top:-4px">Próximo vencimento: <b>' + nx.n + '</b> · dia ' + nx.d + ' · ' + R(nx.a) + ' · pote antes ' + R(nx.before) + ', depois ' + R(Math.max(0, nx.before - nx.a)) + ' · folga de 20% separada, não soma no pote</div>';
   var spend = "", podeHoje = null, corHoje = "var(--mut)";
   if (isCurrentMonth) {
     try {
@@ -3190,9 +3190,9 @@ function vMes() {
   var venc = [];
   (c.bl || []).forEach(function(b){
     venc.push({ d: b.d, id: b.id, o: 0, st: (S.au || {})[S.ym + "d" + b.d], t: b.n + (b.t === "dd" ? " (Diária)" : ""), a: b.a, done: S.paid[S.ym + b.id], short: b.short, no: b.short >= 0.005 && b.mimAfter < -0.005,
-      ok: "Dá: o pote terá " + R(b.before) + ".",
-      amb: "Tire " + R(b.short) + " da sobra em mãos: o pote terá só " + R(b.before) + ".",
-      red: "Não dá: o pote terá " + R(b.before) + ", faltam " + R(b.short) + " e a sobra em mãos não chega." });
+      ok: "Dá: pote antes " + R(b.before) + ", depois " + R(Math.max(0, b.before - b.a)) + ". Folga de 20% separada, não soma no pote.",
+      amb: "Tire " + R(b.short) + " da sobra em mãos: pote antes " + R(b.before) + ", depois " + R(Math.max(0, b.before - b.a)) + ".",
+      red: "Não dá: pote antes " + R(b.before) + ", depois " + R(Math.max(0, b.before - b.a)) + ", faltam " + R(b.short) + " e a sobra em mãos não chega." });
   });
   (c.weeks || []).forEach(function(k){
     venc.push({ d: k.d, o: 1, t: c.wnames + " · semana " + (k.d0 == k.d ? "dia " + k.d : "dias " + k.d0 + " a " + k.d), a: k.amt, done: false, short: k.sh, no: k.sh >= 0.005 && k.mn < -0.005,
