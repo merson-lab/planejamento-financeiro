@@ -19,6 +19,8 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<!-- Twemoji: emojis iguais no iPhone e no Android (a fonte de emoji da Apple nao pode ser embutida) -->
+<script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script>
 
 <style>
 :root{--bg:#090c0b;--card:#141817;--card2:#1a1f1d;--ink:#f1f5f3;--mut:#8b9893;--line:#252c2a;--c:#3ddc97;--v:#a6ff3d;--ok:#3ddc97;--bad:#ff6b6b;--warn:#f2b84b;--blue:#34a8f0;--onc:#06130d;color-scheme:dark;box-sizing:border-box}
@@ -29,7 +31,7 @@ html[data-palette=light],html[data-palette=sage]{--bg:#f1f5f3;--card:#fff;--card
 html[data-palette=sage]{--bg:#f2f4ed;--c:#5f8a6b;--ok:#5f8a6b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);overflow-x:hidden;max-width:100%}
-body{margin:0;overflow-x:hidden;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,system-ui,sans-serif;max-width:760px;margin-inline:auto;min-height:100vh;background:radial-gradient(90% 40% at 100% -5%,color-mix(in srgb,var(--c) 20%,transparent),transparent 60%),var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(110px + env(safe-area-inset-bottom,0px))}
+body{margin:0;overflow-x:hidden;color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"SF Pro","Segoe UI",Roboto,system-ui,sans-serif;max-width:760px;margin-inline:auto;min-height:100vh;background:radial-gradient(90% 40% at 100% -5%,color-mix(in srgb,var(--c) 20%,transparent),transparent 60%),var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(110px + env(safe-area-inset-bottom,0px))}
 button,input,select,textarea{font:inherit;color:var(--ink)}
 button{cursor:pointer}
 h1,h2,h3{margin:0;letter-spacing:-.02em}
@@ -272,8 +274,8 @@ html[data-palette=claro]{--bg:#f3f5f8;--card:#fff;--card2:#f8fafc;--ink:#0f172a;
 html[data-palette=blocos]{--bg:#121212;--card:#1c1c1c;--card2:#242424;--ink:#f5f5f4;--mut:#a8a29e;--line:#2c2c2c;--c:#d9f99d;--v:#d9f99d;--ok:#bef264;--bad:#fca5a5;--warn:#fdba74;--blue:#a5f3fc;--onc:#0c0a09;color-scheme:dark}
 html[data-palette=claro] .ui-input{color-scheme:light}
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) body{background:var(--bg)}
-html[data-palette=noite] body{font-family:Manrope,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
-html[data-palette=claro] body,html[data-palette=blocos] body{font-family:Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif}
+html[data-palette=noite] body{font-family:Inter,Manrope,-apple-system,BlinkMacSystemFont,"SF Pro","Segoe UI",Roboto,system-ui,sans-serif}
+html[data-palette=claro] body,html[data-palette=blocos] body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro","Segoe UI",Roboto,system-ui,sans-serif}
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .cards .cd,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .big,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .chart-panel{background:var(--card);border-color:var(--line);box-shadow:none}
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .cards .cd::after,html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .chart-panel::before{display:none}
 html:is([data-palette=noite],[data-palette=claro],[data-palette=blocos]) .cards .cd b{color:var(--ink)}
@@ -598,6 +600,20 @@ html[data-palette=blocos] .lg-main{border-radius:18px}
 .lg-card>*:nth-child(8){animation-delay:.58s}.lg-card>*:nth-child(n+9){animation-delay:.63s}
 .lg-fundo{transform-box:fill-box;transform-origin:center;animation:mfBreathe 7s ease-in-out infinite}
 .lg-logo{animation:mfFloatSoft 5s ease-in-out infinite}
+
+/* --- Splash de entrada: mesmo visual do login (.lg), sem tema novo --- */
+#splash-screen{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(70% 50% at 80% 10%,color-mix(in srgb,var(--c) 35%,transparent),transparent 65%),var(--bg);cursor:pointer;transition:opacity .5s var(--mf-ease)}
+#splash-screen.done{opacity:0;pointer-events:none}
+#splash-screen .lg{width:100%}
+#splash-screen .lg-marca{align-self:center}
+#splash-screen .sp-bar{width:min(220px,60vw);height:6px;margin:18px auto 0;border-radius:99px;background:var(--line);overflow:hidden;animation:mfRise .6s var(--mf-ease) .25s backwards}
+#splash-screen .sp-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c),var(--v));animation:spLoad 2.5s var(--mf-ease) forwards}
+@keyframes spLoad{from{width:0}to{width:100%}}
+#splash-screen .sp-skip{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:700;font-size:14px}
+html.lite #splash-screen .sp-bar i{animation-duration:1s}
+
+/* --- Inter + Twemoji: mesma letra e mesmo emoji no iPhone e no Android --- */
+img.emoji{height:1em;width:1em;margin:0 .05em 0 .1em;vertical-align:-.1em}
 .lg-moca,.lg-moeda,.lg-brilho,.lg-check,.lg-balao{will-change:transform,opacity}
 .lg-main,.nx-btn{position:relative;overflow:hidden;isolation:isolate}
 .lg-main::after,.nx-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-20deg);animation:mfShine 4.6s ease-in-out 1.2s infinite;pointer-events:none}
@@ -699,6 +715,76 @@ body{background:var(--bg)}
 </head>
 <body>
 
+
+<!-- TELA DE ENTRADA (SPLASH) - mesmo visual do login -->
+<div id="splash-screen" role="button" aria-label="Tela de entrada. Toque para continuar">
+  <button type="button" class="sp-skip" id="splash-skip">Pular</button>
+  <div class="lg">
+    <div class="lg-topo">
+      <div class="lg-marca"><span class="lg-logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect class="lg-logo-f" x="5" y="15" width="40" height="15" rx="7.5"/><rect class="lg-logo-f" x="19" y="34" width="40" height="15" rx="7.5" opacity=".6"/></g></svg></span><span>Meu Financeiro</span></div>
+      <svg class="lg-svg" viewBox="0 0 280 270" role="img" aria-label="Ilustração animada de uma moça feliz segurando o celular com o app aberto">
+<circle class="lg-fundo" cx="140" cy="150" r="112"/>
+<g class="lg-moeda lg-m1"><circle cx="58" cy="196" r="12" fill="#fbbf24"/><circle cx="58" cy="196" r="8" fill="none" stroke="#d97706" stroke-width="2"/></g>
+<g class="lg-moeda lg-m2"><circle cx="226" cy="214" r="10" fill="#fbbf24"/><circle cx="226" cy="214" r="6.5" fill="none" stroke="#d97706" stroke-width="1.8"/></g>
+<g class="lg-moeda lg-m3"><circle cx="40" cy="120" r="8" fill="#fbbf24"/></g>
+<g class="lg-brilho lg-b1"><path class="lg-estrela" d="M226 72l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g>
+<g class="lg-brilho lg-b2"><path class="lg-estrela" d="M54 62l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+<g class="lg-moca">
+<path d="M90 112C80 154 86 206 98 236h84c12-30 18-82 8-124-12-56-88-56-100 0z" fill="#2a1a14"/>
+<path class="lg-blusa" d="M58 272c4-50 32-82 82-82s78 32 82 82z"/>
+<path class="lg-blusa2" d="M122 190h36l-8 16c-7 5-13 5-20 0z"/>
+<rect x="127" y="156" width="26" height="38" rx="11" fill="#b0744f"/>
+<ellipse cx="104" cy="130" rx="7" ry="10" fill="#b0744f"/><ellipse cx="176" cy="130" rx="7" ry="10" fill="#b0744f"/>
+<circle cx="103" cy="145" r="3.5" fill="#fbbf24"/><circle cx="177" cy="145" r="3.5" fill="#fbbf24"/>
+<ellipse cx="140" cy="128" rx="35" ry="40" fill="#c98e68"/>
+<path d="M104 124c-4-36 14-56 38-56 26 0 42 20 36 54-8-16-22-26-40-28-10 12-22 22-34 30z" fill="#3d261d"/>
+<g fill="#2a1a14"><circle cx="118" cy="72" r="13"/><circle cx="140" cy="64" r="15"/><circle cx="162" cy="72" r="13"/><circle cx="104" cy="88" r="12"/><circle cx="176" cy="88" r="12"/><circle cx="96" cy="108" r="10"/><circle cx="184" cy="108" r="10"/></g>
+<path d="M118 116q8-6 16-1" stroke="#2a1a14" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M146 115q8-5 16 1" stroke="#2a1a14" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g class="lg-olhos"><ellipse cx="126" cy="129" rx="4.2" ry="5.4" fill="#1f130e"/><ellipse cx="154" cy="129" rx="4.2" ry="5.4" fill="#1f130e"/><circle cx="127.6" cy="127" r="1.6" fill="#fff"/><circle cx="155.6" cy="127" r="1.6" fill="#fff"/></g>
+<circle cx="117" cy="142" r="6.5" fill="#f472b6" opacity=".35"/><circle cx="163" cy="142" r="6.5" fill="#f472b6" opacity=".35"/>
+<path d="M125 145q15 18 30 0q-15 5-30 0z" fill="#7f1d1d"/><path d="M128 146q12 3.5 24 0v2.6q-12 4-24 0z" fill="#fff"/><path d="M133 154q7 4 14 0q-7-3-14 0z" fill="#f87171"/>
+<path class="lg-manga" d="M72 244c6-16 16-26 28-30" stroke-width="22" fill="none" stroke-linecap="round"/>
+<path class="lg-manga" d="M208 244c-6-16-16-26-28-30" stroke-width="22" fill="none" stroke-linecap="round"/>
+<path d="M97 214c4 9 9 17 15 23" stroke="#c98e68" stroke-width="15" fill="none" stroke-linecap="round"/>
+<path d="M183 214c-4 9-9 17-15 23" stroke="#c98e68" stroke-width="15" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-6 140 214)">
+<rect x="116" y="174" width="48" height="80" rx="10" fill="#1f2937"/>
+<rect x="120" y="180" width="40" height="68" rx="6" fill="#111827"/>
+<rect class="lg-ac" x="123" y="184" width="34" height="15" rx="4"/>
+<text class="lg-onac" x="140" y="194.4" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.4" font-weight="800">Hoje R$ 12</text>
+<rect class="lg-ac" x="125" y="226" width="6" height="12" rx="2" opacity=".55"/><rect class="lg-ac" x="133" y="219" width="6" height="19" rx="2" opacity=".75"/><rect class="lg-ac" x="141" y="212" width="6" height="26" rx="2"/>
+<g class="lg-check"><circle cx="153" cy="207" r="6" fill="#22c55e"/><path d="M150 207l2 2 4-4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="132" y="242" width="16" height="2.5" rx="1.2" fill="#4b5563"/>
+</g>
+<ellipse cx="114" cy="242" rx="9" ry="11" fill="#c98e68"/><ellipse cx="166" cy="240" rx="9" ry="11" fill="#c98e68"/>
+<rect x="114" y="226" width="7" height="12" rx="3.5" fill="#c98e68" transform="rotate(-14 117 232)"/><rect x="159" y="224" width="7" height="12" rx="3.5" fill="#c98e68" transform="rotate(14 162 230)"/>
+</g>
+<g class="lg-balao"><rect x="176" y="150" width="80" height="30" rx="15" fill="#ffffff"/><path d="M186 176l-6 10 14-8z" fill="#ffffff"/><circle cx="192" cy="165" r="8" fill="#22c55e"/><path d="M188.5 165l2.4 2.4 4.6-4.6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="224" y="169.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#0f172a">+R$ 80</text></g>
+</svg>
+      <p class="lg-tit">Seu dinheiro, em ordem.</p>
+      <p class="lg-sub">Separe o pote das contas e saiba quanto pode gastar hoje.</p>
+      <div class="sp-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</div>
+<script>
+/* Splash: 2,5s e avanca sozinha; toque/Pular avanca na hora.
+   Se logado, some ~1s depois do Firebase confirmar (auth).
+   Nunca trava na tela: o timer de 2,5s sempre esconde. */
+(function(){
+  var sp=document.getElementById("splash-screen");
+  if(!sp) return;
+  var start=Date.now(), done=false;
+  function hide(){ if(done) return; done=true; sp.classList.add("done"); setTimeout(function(){ sp.style.display="none"; },560); }
+  window.__mfSplashHide=hide;
+  window.__mfSplashAuth=function(loggedIn){
+    if(loggedIn){ var el=Date.now()-start; setTimeout(hide, Math.max(0,1000-el)); }
+  };
+  setTimeout(hide,2500);
+  sp.addEventListener("click",hide);
+})();
+</script>
+
 <!-- TELA DE LOGIN / CRIAR CONTA -->
 <div id="auth-screen" style="display:none;">
   <div class="lg">
@@ -771,12 +857,6 @@ body{background:var(--bg)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
 
-      <div class="lg-or"><span></span>ou<span></span></div>
-
-      <button type="button" class="lg-google" id="auth-google">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-        Continuar com Google
-      </button>
 
       <div class="au-msg" id="auth-msg" role="alert"></div>
 
@@ -896,6 +976,14 @@ var LASTAV = [],
     tab = 1, selDay = 0, VOPEN = false, AJUDA_ABERTA = false,
     currentYM = new Date().getFullYear() + "-" + ("0" + (new Date().getMonth() + 1)).slice(-2),
     S = createEmptyState();
+
+// Twemoji: troca os emojis por imagens iguais no iPhone e no Android.
+// Seguro chamar varias vezes: so converte texto, pula <script>/<style>/SVG
+// e nao reconverte imagens ja criadas. Se o CDN falhar, cai para o emoji nativo.
+function mfEmoji(root){
+  try{ if(window.twemoji){ twemoji.parse(root||document.body,{folder:"svg",ext:".svg"}); } }catch(e){}
+}
+mfEmoji(document.body);
 
 // Tela de Ajuda: abre por cima da aba atual (não troca a aba) e o botão
 // voltar do aparelho/navegador fecha ela, usando o mesmo BACK do app.
@@ -1206,7 +1294,7 @@ function renderDashboardCharts(c, rs) {
   var hexA = function(h, a){ var m = /^#?([0-9a-f]{6})$/i.exec(h); if (!m) return h; var n = parseInt(m[1], 16); return "rgba(" + (n>>16&255) + "," + (n>>8&255) + "," + (n&255) + "," + a + ")"; };
   var vgrad = function(ctx, col, a1, a2){ var ca = ctx.chart.chartArea; if (!ca) return hexA(col, a1); var g = ctx.chart.ctx.createLinearGradient(0, ca.top, 0, ca.bottom); g.addColorStop(0, hexA(col, a1)); g.addColorStop(1, hexA(col, a2)); return g; };
   Chart.defaults.color = cMut;
-  Chart.defaults.font.family = novo ? (getComputedStyle(document.body).fontFamily || "Inter, system-ui, sans-serif") : '-apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif';
+  Chart.defaults.font.family = novo ? (getComputedStyle(document.body).fontFamily || "Inter, system-ui, sans-serif") : 'Inter, -apple-system, BlinkMacSystemFont, "SF Pro", system-ui, sans-serif';
   var gridColor = novo ? hexA(cLine, .9) : "rgba(139,152,147,.14)";
   var currency = function(v){ return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
   var tip = function(cb){ return {backgroundColor:cCard, borderColor:cLine, borderWidth:1, cornerRadius:14, padding:12, titleColor:cInk, bodyColor:cInk, boxPadding:6, usePointStyle:true, callbacks:cb}; };
@@ -1229,14 +1317,14 @@ function renderDashboardCharts(c, rs) {
   var expenseValues = expenseItems.slice(0,6).map(function(x){return x.value;});
   if (expenseItems.length>6) { expenseLabels.push("Outras"); expenseValues.push(expenseItems.slice(6).reduce(function(t,x){return t+x.value;},0)); }
   if (!expenseValues.length) { expenseLabels=["Sem contas cadastradas"]; expenseValues=[0]; }
-  var center = {id:"center", afterDraw:function(ch){ var t = ch.data.datasets[0].data.reduce(function(s,x){return s+x;},0), m = ch.getDatasetMeta(0).data[0]; if (!m || !t) return; var x = ch.ctx; x.save(); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = cMut; x.font = '500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif'; x.fillText("Total previsto", m.x, m.y - 13); x.fillStyle = cInk; x.font = '700 17px -apple-system, BlinkMacSystemFont, "Inter", sans-serif'; x.fillText(currency(t), m.x, m.y + 9); x.restore(); }};
+  var center = {id:"center", afterDraw:function(ch){ var t = ch.data.datasets[0].data.reduce(function(s,x){return s+x;},0), m = ch.getDatasetMeta(0).data[0]; if (!m || !t) return; var x = ch.ctx; x.save(); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = cMut; x.font = '500 11px Inter, -apple-system, BlinkMacSystemFont, "SF Pro", system-ui, sans-serif'; x.fillText("Total previsto", m.x, m.y - 13); x.fillStyle = cInk; x.font = '700 17px Inter, -apple-system, BlinkMacSystemFont, "SF Pro", system-ui, sans-serif'; x.fillText(currency(t), m.x, m.y + 9); x.restore(); }};
   dashboardCharts.expenses = new Chart(document.getElementById("expenseChart"), {
     type:"doughnut",data:{labels:expenseLabels,datasets:[{data:expenseValues,backgroundColor:PAL,borderColor:cCard,borderWidth:novo ? 0 : 3,borderRadius:novo ? 8 : 10,spacing:novo ? 3 : 2,hoverOffset:novo ? 6 : 12}]},
     options:{responsive:true,maintainAspectRatio:false,cutout:novo ? "76%" : "72%",animation:{animateRotate:true,duration:1200,easing:"easeOutQuart"},plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"circle",boxWidth:8,padding:13,font:{size:10}}},tooltip:tip({label:function(ctx){return ctx.label+": "+currency(ctx.parsed);}})}},
     plugins:[center]
   });
   var barCols = novo ? [cMain, cAcc, V("--warn", "#f2b84b")] : [cMain, "#b49aff", "#f2b84b"];
-  var labelsPlugin = {id:"valLabels", afterDatasetsDraw:function(ch){ var x = ch.ctx, ds = ch.data.datasets[0]; x.save(); x.textAlign = "center"; x.fillStyle = cInk; x.font = '600 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif'; ch.getDatasetMeta(0).data.forEach(function(b, i){ x.fillText(currency(ds.data[i]), b.x, b.y - 8); }); x.restore(); }};
+  var labelsPlugin = {id:"valLabels", afterDatasetsDraw:function(ch){ var x = ch.ctx, ds = ch.data.datasets[0]; x.save(); x.textAlign = "center"; x.fillStyle = cInk; x.font = '600 11px Inter, -apple-system, BlinkMacSystemFont, "SF Pro", system-ui, sans-serif'; ch.getDatasetMeta(0).data.forEach(function(b, i){ x.fillText(currency(ds.data[i]), b.x, b.y - 8); }); x.restore(); }};
   dashboardCharts.payments = new Chart(document.getElementById("paymentChart"), {
     type:"bar",data:{labels:["Receitas previstas","Contas previstas","Já pagas"],datasets:[{data:[rs.iT||0,rs.tT||0,rs.pg||0],backgroundColor:function(ctx){return novo ? (barCols[ctx.dataIndex] || cMain) : vgrad(ctx, barCols[ctx.dataIndex] || cMain, .95, .25);},borderColor:function(ctx){return barCols[ctx.dataIndex] || cMain;},borderWidth:novo ? 0 : {top:2,left:0,right:0,bottom:0},borderRadius:novo ? 12 : 16,borderSkipped:false,maxBarThickness:56}]},
     options:{responsive:true,maintainAspectRatio:false,animation:{duration:1000,easing:"easeOutBack"},layout:{padding:{top:24}},plugins:{legend:{display:false},tooltip:tip({label:function(ctx){return currency(ctx.parsed.y);}})},scales:{x:{grid:{display:false},border:{display:false},ticks:{font:{size:10}}},y:{beginAtZero:true,grid:{color:gridColor,drawTicks:false},border:{display:false},ticks:{padding:8,callback:function(v){return "R$ "+Number(v).toLocaleString("pt-BR");}}}}},
@@ -1767,6 +1855,7 @@ auth.onAuthStateChanged(function(user) {
     document.getElementById("tabs").hidden = false;
     fixBottomNavigation();
     listenCloud(user.uid);
+    if (window.__mfSplashAuth) window.__mfSplashAuth(true);
   } else {
     currentUserUid = null;
     tab = readStartTab();
@@ -1780,6 +1869,7 @@ auth.onAuthStateChanged(function(user) {
     document.getElementById("app-screen").style.display = "none";
     document.getElementById("tabs").hidden = true;
     fixBottomNavigation();
+    if (window.__mfSplashAuth) window.__mfSplashAuth(false);
   }
 });
 
@@ -1788,7 +1878,7 @@ var isRegMode = false, EYE_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="cu
 
 function $a(id) { return document.getElementById(id); }
 function authMsg(t, ok) { var m = $a("auth-msg"); m.textContent = t || ""; m.className = "au-msg" + (ok ? " ok" : ""); }
-function authBusy(b) { $a("auth-btn").disabled = b; $a("auth-google").disabled = b; }
+function authBusy(b) { $a("auth-btn").disabled = b; }
 function authErr(e) {
   var c = (e && e.code) || "";
   if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "";
@@ -1848,16 +1938,6 @@ $a("auth-forgot").addEventListener("click", function(){
     .catch(function(e){ authMsg(authErr(e)); });
 });
 
-$a("auth-google").addEventListener("click", function(){
-  authMsg(""); authBusy(true);
-  var prov = new firebase.auth.GoogleAuthProvider();
-  auth.signInWithPopup(prov).then(function(){ authBusy(false); }).catch(function(e){
-    if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) {
-      auth.signInWithRedirect(prov); return;
-    }
-    authBusy(false); authMsg(authErr(e));
-  });
-});
 
 document.getElementById("logout-btn").addEventListener("click", function(){
   auth.signOut();
@@ -3744,6 +3824,8 @@ function draw() {
   } else {
     document.getElementById("view").innerHTML = (estiloNovo() ? [vRendaN, vMes, vCalendarioN, vSaldoN, vContasN, vMetasN] : [vRenda, vMes, vCalendario, vSaldo, vContas, vMetas])[tab]();
   }
+  mfEmoji(document.getElementById("view"));
+  mfEmoji(document.getElementById("tabs"));
   if (tab === 1 && !AJUDA_ABERTA) {
     var chartCalc = calc();
     renderDashboardCharts(chartCalc, RS(chartCalc));
