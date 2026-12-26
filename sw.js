@@ -3,11 +3,9 @@
 // internet, usa a última cópia guardada.
 // Bibliotecas, fontes e imagens de outros sites: têm versão fixa, então usa a cópia guardada primeiro.
 // Os dados do usuário NÃO ficam aqui: ficam no armazenamento do próprio app e no Firebase.
-var CACHE = "planejamento-v12";
+var CACHE = "planejamento-v13";
 var CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png"];
 var LIBS = [
-  "https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js",
-  "https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js",
   "https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js",
   "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js",
   "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"
