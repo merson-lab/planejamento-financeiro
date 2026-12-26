@@ -193,6 +193,7 @@ h1,h2,h3,p{margin:0}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.forte{font-weight:600}
 .fok{background:color-mix(in srgb,var(--ok) 12%,var(--card))}.fbad{background:color-mix(in srgb,var(--bad) 11%,var(--card))}.fwarn{background:color-mix(in srgb,var(--warn) 13%,var(--card))}
 .mt{margin-top:12px}.mb{margin-bottom:10px}.cen{text-align:center;min-width:0}.dir{text-align:right}.fila.mt+.fila{margin-top:0}
+.corrige{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.corrige .btn{margin:0;padding:0 16px;color:var(--c)}.corrige+.det{margin-top:12px}
 .passo{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;font-weight:700;background:var(--c);color:var(--onc);flex:none}.passo.feito{background:var(--ok);color:var(--card)}.passo .i{width:18px}
 .heroi{background:var(--c);color:var(--onc);border-radius:22px;padding:18px}.heroi .peqt{font-size:13px}.heroi .ht{font-size:14px}
 .det{border-top:1px solid var(--line);margin-top:12px}.det+.det{margin-top:0}
@@ -936,7 +937,7 @@ var GUIA_PASSOS = [
     h: 'Aqui o seu dinheiro fica em duas partes:<ul><li><b>Pote das contas:</b> a reserva para o que vai vencer no mês.</li><li><b>Pra você:</b> o que sobra para gastar sem medo.</li></ul>Todo dia o app diz quanto separar e quanto dá para gastar.' },
   { ic: "renda", t: "Primeiro: como você recebe", h: 'Em <b>Minha renda</b>, escolha <b>diária</b>, <b>quinzena</b> ou <b>mês</b> e coloque o valor. Quem recebe por diária marca também os dias em que costuma trabalhar.' },
   { ic: "contas", t: "Depois: suas contas", h: 'Em <b>Contas</b>, cadastre aluguel, internet, cartão. Pode ser todo mês, toda semana, todo dia, parcelada ou só uma vez.' },
-  { ic: "ok", t: "No dia a dia, um toque", h: 'No <b>Início</b>, toque quando trabalhou e quando pagou uma conta. No <b>+</b> você lança um gasto ou vê se pode comprar algo.<ul><li>Esqueceu de marcar? O app avisa e um toque resolve.</li><li>Não bateu com seu dinheiro? Use <b>Acertar com a realidade</b>.</li></ul>' }
+  { ic: "ok", t: "No dia a dia, um toque", h: 'No <b>Início</b>, toque quando trabalhou e quando pagou uma conta. No <b>+</b> você lança um gasto ou vê se pode comprar algo.<ul><li>Esqueceu de marcar? O app avisa e um toque resolve.</li><li>Não bateu com seu dinheiro? Toque em <b>Corrigir valores</b>.</li></ul>' }
 ];
 function guiaPrecisa() {
   if (!currentUserUid || !CLOUD.ready || GUIA.aberto) return false;
@@ -2386,12 +2387,6 @@ function vInicio() {
     : '<section class="cartao fwarn"><h2>O pote vai ficar curto</h2><p>No dia ' + k.fut[0].d + " (" + escHTML(k.fut[0].shn.join(" + ")) + ") será preciso usar o que é seu. No fim do mês ainda ficam " + RM(c.endMimAll) + " pra você.</p></section>";
   o += cartaoPermissao(c, h);
 
-  // Dias sem marcar
-  var sm = semMarcar();
-  if (sm.length) {
-    var nomes = sm.slice(0, 4).map(function(x){ return x.d + (x.ym !== currentYM ? "/" + x.ym.slice(5) : ""); }).join(", ") + (sm.length > 4 ? " e mais " + (sm.length - 4) : "");
-    o += '<section class="cartao fwarn"><h2>Faltou marcar ' + plural(sm.length, "dia", "dias") + '</h2><p class="sub">' + (sm.length === 1 ? "Dia " : "Dias ") + nomes + ". Sem marcar, o app não conta esse dinheiro.</p><div class=\"fila\">" + btn("todosfiz", sm.length === 1 ? "Trabalhei" : "Trabalhei nos " + sm.length, "p") + btn("umporum", "Ver um por um") + "</div>" + btn("todosfaltei", sm.length === 1 ? "Não trabalhei nesse dia" : "Não trabalhei nesses dias", "liso") + "</section>";
-  }
   // Hoje
   if (t === "diaria" && +ic("dia") > 0) {
     var st = wkState(h), vd = +ic("dia"), vp = Math.min(vd, Math.max(0, gDoDia(c, h))), sep = !!S.separado[S.ym + "d" + h];
@@ -2401,11 +2396,21 @@ function vInicio() {
     else o += "<h2>Trabalhou hoje?</h2><p class=\"sub\">" + (st === "off" ? "Hoje é sua folga. Se trabalhou, conta como diária extra." : vp < 0.005 ? "As contas do mês já estão cobertas: fica tudo pra você." : RM(vp) + " vão para o pote e " + RM(vd - vp) + " ficam pra você.") + "</p>" + btn("dia", "Sim, recebi " + RM(vd), "p todo-w", 'data-v="fiz" data-ym="' + S.ym + '" data-i="' + h + '"') + (st === "off" ? "" : btn("dia", "Hoje não trabalhei", "todo-w mt", 'data-v="faltei" data-ym="' + S.ym + '" data-i="' + h + '"'));
     o += "</section>";
   }
+  // Os dois números e, logo ao lado, como corrigir
+  var r = resumoMes(currentYM);
+  o += '<section class="cartao"><div class="g2"><div><div class="sub">Pote das contas</div><div class="num med">' + RM(k.pote) + '</div><div class="sub">' + (k.rs.tT - k.rs.pg > 0.005 ? "falta pagar " + RM(k.rs.tT - k.rs.pg) : "tudo pago") + '</div></div><div><div class="sub">Pra você</div><div class="num med ' + (k.voce < -0.005 ? "bad" : "ok") + '">' + RM(k.voce) + '</div><div class="sub">até agora</div></div></div>' +
+    '<div class="lin corrige"><span class="sub">Você tem outro valor?</span>' + btn("acertar", "Corrigir valores", "curto peq") + "</div>" + (S.real[S.ym] ? '<p class="sub">Você corrigiu no dia ' + S.real[S.ym].d + ".</p>" + btn("rclr", "Desfazer essa correção", "liso") : "") + detalhe("conta", "De onde vêm esses valores", comoCalculei(k, r)) + "</section>";
+  o += '<section class="g2">' + [["gastei", "Gastei", "sai"], ["recebi", "Recebi", "entra"], ["compra", "Posso comprar?", "bolsa"]].map(function(a){ return '<button type="button" class="btn at" data-a="lancar" data-v="' + a[0] + '">' + ico(a[2]) + a[1] + "</button>"; }).join("") + '<button type="button" class="btn at" data-a="ir" data-t="contas">' + ico("ok") + "Paguei</button></section>";
+
+  // Dias sem marcar
+  var sm = semMarcar();
+  if (sm.length) {
+    var nomes = sm.slice(0, 4).map(function(x){ return x.d + (x.ym !== currentYM ? "/" + x.ym.slice(5) : ""); }).join(", ") + (sm.length > 4 ? " e mais " + (sm.length - 4) : "");
+    o += '<section class="cartao fwarn"><h2>Faltou marcar ' + plural(sm.length, "dia", "dias") + '</h2><p class="sub">' + (sm.length === 1 ? "Dia " : "Dias ") + nomes + ". Sem marcar, o app não conta esse dinheiro.</p><div class=\"fila\">" + btn("todosfiz", sm.length === 1 ? "Trabalhei" : "Trabalhei nos " + sm.length, "p") + btn("umporum", "Ver um por um") + "</div>" + btn("todosfaltei", sm.length === 1 ? "Não trabalhei nesse dia" : "Não trabalhei nesses dias", "liso") + "</section>";
+  }
   var rd = rendasDoMes(currentYM), cairam = rd.filter(function(r){ return !r.pago && r.d <= h; }), prox = rd.filter(function(r){ return !r.pago && r.d > h; })[0];
   if (cairam.length) o += '<section class="cartao"><h2>Caiu na conta?</h2><p class="sub">Toque no círculo quando receber.</p>' + cairam.map(linhaRenda).join("") + "</section>";
 
-  o += '<section class="g2"><div class="cartao"><div class="sub">Pote das contas</div><div class="num med">' + RM(k.pote) + '</div><div class="sub">' + (k.rs.tT - k.rs.pg > 0.005 ? "falta pagar " + RM(k.rs.tT - k.rs.pg) : "tudo pago") + '</div></div><div class="cartao"><div class="sub">Pra você</div><div class="num med ' + (k.voce < -0.005 ? "bad" : "ok") + '">' + RM(k.voce) + '</div><div class="sub">até agora</div></div></section>';
-  o += '<section class="g2">' + [["gastei", "Gastei", "sai"], ["recebi", "Recebi", "entra"], ["compra", "Posso comprar?", "bolsa"]].map(function(a){ return '<button type="button" class="btn at" data-a="lancar" data-v="' + a[0] + '">' + ico(a[2]) + a[1] + "</button>"; }).join("") + '<button type="button" class="btn at" data-a="ir" data-t="contas">' + ico("ok") + "Paguei</button></section>";
 
   // Sobrou de ontem: só quando a pessoa registrou gastos ontem (senão o app não sabe).
   var ont = h > 1 ? S.gp[S.ym + "d" + (h - 1)] : 0, so = ont > 0 && S.cofrinho.length ? Math.floor((k.livres + k.gH + ont) / (k.dl + 1) - ont) : 0;
@@ -2418,10 +2423,8 @@ function vInicio() {
     (atras.length > 4 ? '<p class="sub mt">E mais ' + plural(atras.length - 4, "atrasada", "atrasadas") + ".</p>" : "") + (!mostra.length ? '<p class="ok mt">' + (S.bills.length ? "Tudo pago neste mês." : "Nenhuma conta cadastrada.") + "</p>" : "") + "</section>";
   if (prox && !cairam.length) o += '<section class="cartao lin"><div><div class="sub">Próximo recebimento</div><strong>' + escHTML(prox.n) + ", dia " + prox.d + '</strong></div><span class="num ok">+' + RM(prox.a) + "</span></section>";
 
-  var r = resumoMes(currentYM);
   o += '<section class="cartao"><h2>Resumo de ' + MS[c.M - 1] + '</h2><div class="g2 mt">' + par("Vai entrar", RM(r.entra)) + par("Já entrou", RM(r.entrou), "ok") + par("Contas do mês", RM(r.contas)) + par("Já paguei", RM(r.pago)) + par("Meus gastos", RM(r.gastos)) + par("Deve sobrar", RM(r.ini + r.sobra), r.ini + r.sobra < -0.005 ? "bad" : "ok") + "</div></section>";
   o += '<section class="cartao"><h2>Seu dinheiro no mês</h2><p class="sub">Até hoje é o que você marcou. Depois, é previsão.</p>' + grafLinha(c) + btn("ir", "Ver todos os gráficos", "todo-w mt", 'data-t="graficos"') + "</section>";
-  o += '<section class="cartao"><h2>O app não bate com seu dinheiro?</h2><p class="sub">Diga quanto você tem e o plano é refeito.</p>' + btn("acertar", "Acertar com a realidade", "todo-w") + (S.real[S.ym] ? btn("rclr", "Voltar ao plano original", "liso") : "") + detalhe("conta", "Como o app chegou nesses valores", comoCalculei(k, r)) + "</section>";
   if (window.Notification && Notification.permission === "default" && !avisoDispensado()) o += '<section class="cartao"><h2>Quer ser avisado das contas?</h2><p class="sub">O app mostra os vencimentos uma vez por dia, quando você abre.</p><div class="fila">' + btn("notif", "Ativar avisos", "p") + btn("semaviso", "Agora não") + "</div></section>";
   return o;
 }
@@ -2593,7 +2596,7 @@ function vDesafio() {
 
 // ---------- MENU ----------
 function vMenu() {
-  return [["Dinheiro", [["renda", "Minha renda", "Como você recebe e próximos meses", "renda"], ["graficos", "Gráficos", "Para onde o dinheiro vai", "graf"], ["extrato", "Extrato", "Tudo que você marcou", "lista"], ["*acertar", "Acertar com a realidade", "Quando o app não bate com seu dinheiro", "ajuste"]]],
+  return [["Dinheiro", [["renda", "Minha renda", "Como você recebe e próximos meses", "renda"], ["graficos", "Gráficos", "Para onde o dinheiro vai", "graf"], ["extrato", "Extrato", "Tudo que você marcou", "lista"], ["*acertar", "Corrigir valores", "Quando o app não bate com seu dinheiro", "ajuste"]]],
     ["App", [["aparencia", "Aparência", "Cores e tela inicial", "cor"], ["lembretes", "Avisos e lembretes", "Contas que vão vencer", "sino"], ["ajuda", "Ajuda", "Como usar e dúvidas", "ajuda"]]],
     ["Dados", [["backup", "Backup", "Restaurar, baixar e planilha", "nuvem"], ["conta", "Sua conta", "Sincronização, sair e excluir", "pessoa"]]]].map(function(g){
     return '<section class="cartao"><h2>' + g[0] + "</h2>" + g[1].map(function(i){ return '<button type="button" class="item" ' + (i[0] === "*acertar" ? 'data-a="acertar"' : 'data-a="ir" data-t="' + i[0] + '"') + ">" + ico(i[3], "cor") + '<span class="m"><strong>' + i[1] + '</strong><span class="sub">' + i[2] + "</span></span>" + ico("vai", "seta") + "</button>"; }).join("") + "</section>";
@@ -2655,7 +2658,7 @@ function vAjudaT() {
     ["Paguei uma conta em outro dia", "Ao marcar como paga, escolha o dia em que você pagou. É essa data que vale no cálculo."],
     ["A conta veio com outro valor", "Ao marcar como paga, mude o valor. Só este mês muda; os próximos continuam com o valor normal."],
     ["O dinheiro que guardo na meta sai de onde?", "Sai do “pra você”, para você não gastar sem querer. Ao retirar, ele volta. Se o dinheiro já estava guardado fora do app, escolha “Já estava guardado”."],
-    ["O app não bate com meu dinheiro", "Veja se faltou marcar uma diária ou uma conta. Se continuar diferente, use Acertar com a realidade: diga quanto vai ter no fim de hoje e o plano é refeito."],
+    ["O app não bate com meu dinheiro", "Veja se faltou marcar uma diária ou uma conta. Se continuar diferente, toque em Corrigir valores, no Início: diga quanto você tem e o app refaz as contas."],
     ["“Pra você” mostra dinheiro que não tenho", "Em Menu → Minha renda → Começo do mês, veja se “Somar o que sobrou do mês anterior” está ligado. Se você gastou sem lançar, desligue."],
     ["Meus dados estão seguros?", "Ficam na sua conta, na nuvem, com backup automático: todos das últimas 48 horas e um por dia até 45 dias. O app não acessa o seu banco."]];
   return '<section class="cartao"><h2>Todo dia, 3 passos</h2><ol><li>Trabalhou? Marque a diária no Início.</li><li>Separe no pote o valor que o app mostrar.</li><li>Pagou ou gastou? Lance na hora.</li></ol>' + btn("guia", "Rever o guia de boas-vindas", "todo-w mt") + '</section><section class="cartao"><h2>Dúvidas</h2>' + q.map(function(x){ return '<details class="det"><summary>' + x[0] + ico("vai", "seta") + '</summary><div class="det-c"><p>' + x[1] + "</p></div></details>"; }).join("") + "</section>";
@@ -2737,7 +2740,7 @@ var FOLHAS = {
     return { t: "Excluir meta?", h: "<p>“" + escHTML(g.nome) + "”" + (q > 0 ? " tem " + RM(q) + " guardado. O que fazer com esse dinheiro?" : " será apagada.") + "</p>", b: (q > 0 ? btn("fdelmeta", "Excluir e voltar " + RM(q) + " pra você", "p", 'data-v="voce"') + btn("fdelmeta", "Excluir sem voltar", "x", 'data-v="fora"') : btn("fdelmeta", "Excluir", "x", 'data-v="fora"')) + btn("fechar", "Cancelar") };
   },
   acertar: function(f) {
-    return { t: "Acertar com a realidade", h: "<p>Diga quanto você vai ter <b>no fim de hoje</b>. Já conte a diária e as contas que vencem hoje.</p><p class=\"sub\">Pelo app: " + RM(f.k.pote) + " no pote e " + RM(f.k.voce) + " pra você.</p>" + campo("No pote das contas (R$)", "pote", f.pote, { din: 1 }) + campo("Pra você (R$)", "mim", f.mim, { din: 1 }) + '<p class="sub">Pode deixar um em branco. O plano é refeito a partir de hoje.</p>', b: btn("facertar", "Refazer o plano", "p") };
+    return { t: "Corrigir valores", h: "<p>Quanto você tem de verdade? O app refaz as contas a partir de hoje.</p>" + campo("No pote das contas (R$)", "pote", f.pote, { din: 1, ph: "O app diz " + RM(f.k.pote) }) + campo("Pra você (R$)", "mim", f.mim, { din: 1, ph: "O app diz " + RM(f.k.voce) }) + '<p class="sub">Se um dos dois estiver certo, deixe em branco. Se hoje ainda vai receber a diária ou pagar uma conta que vence hoje, já conte isso no valor.</p>', b: btn("facertar", "Corrigir", "p") };
   }
 };
 // ---------- conta: rascunho e gravação ----------
@@ -2931,13 +2934,13 @@ var ACOES = {
     if (p === null && m === null) return erroFolha("Preencha pelo menos um dos valores.");
     if ((p !== null && !(p >= 0)) || (m !== null && !isFinite(m))) return erroFolha("Escreva valores como 100 ou 99,90.");
     fecharFolha();
-    fazer("Plano refeito a partir de hoje.", function(){
+    fazer("Valores corrigidos.", function(){
       var a = S.real[currentYM], hj = a && +a.d === hojeD();
       // Só um dos dois informado: o outro continua com o que o app calcula para hoje.
       S.real[currentYM] = { d: hojeD(), pote: p !== null ? p : (hj ? a.pote : a ? cent(f.k.pote) : null), mim: m !== null ? m : (hj ? a.mim : a ? cent(f.k.voce) : null) };
     });
   },
-  rclr: function() { fazer("Voltou ao plano original.", function(){ delete S.real[currentYM]; }); },
+  rclr: function() { fazer("Correção desfeita.", function(){ delete S.real[currentYM]; }); },
   au: function(b) { var k = S.ym + "d" + b.dataset.i, v = b.dataset.v; fazer(v ? "Resposta registrada." : "Autorização removida.", function(){ if (v) S.au[k] = v; else delete S.au[k]; }); },
   auall: function(b) { fazer("Tudo autorizado.", function(){ b.dataset.l.split(",").forEach(function(d){ S.au[S.ym + "d" + d] = "y"; }); }); },
   tipo: function(b) { fazer("Forma de receber atualizada.", function(){ setC("tipoRenda", b.dataset.v); }); },
